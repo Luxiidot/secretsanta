@@ -20,27 +20,22 @@
         --paper-edge: #e8dcc0;
         --ink: #4a3b28;
         --ink-soft: #8a7355;
+        --pin-bg: #eef7f5;
+        --pin-border: #2a9d8f;
     }
 
     * { box-sizing: border-box; }
 
     body {
-        margin: 0;
-        min-height: 100vh;
+        margin: 0; min-height: 100vh;
         font-family: 'Segoe UI', 'Trebuchet MS', Tahoma, sans-serif;
         background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
         background-attachment: fixed;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        overflow-x: hidden;
-        position: relative;
+        display: flex; justify-content: center; align-items: center;
+        padding: 20px; overflow-x: hidden; position: relative;
     }
 
-    /* ============================================================
-       СЛОЙ СНЕГА (z-index: 0)
-       ============================================================ */
+    /* ===== Снег ===== */
     #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .snowflake {
         position: absolute; top: -10px; color: #fff; opacity: 0.85;
@@ -52,64 +47,34 @@
         100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
     }
 
-    /* ============================================================
-       ДЕКОРАТИВНЫЙ СЛОЙ (z-index: 1) — поверх снега, под контентом
-       ============================================================ */
-    #decor {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        overflow: hidden;
-    }
-
-    /* ---------- Гирлянда сверху ---------- */
+    /* ===== Декор ===== */
+    #decor { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
     .garland {
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 90px;
-        display: flex;
-        justify-content: space-around;
-        align-items: flex-start;
-        padding-top: 18px;
+        position: absolute; top: 0; left: 0; right: 0; height: 90px;
+        display: flex; justify-content: space-around; align-items: flex-start; padding-top: 18px;
     }
     .garland .wire {
-        position: absolute;
-        top: 22px; left: -5%; right: -5%;
-        height: 40px;
+        position: absolute; top: 22px; left: -5%; right: -5%; height: 40px;
         border-bottom: 2px solid rgba(255,255,255,0.18);
-        border-radius: 0 0 50% 50% / 0 0 100% 100%;
-        pointer-events: none;
+        border-radius: 0 0 50% 50% / 0 0 100% 100%; pointer-events: none;
     }
     .bulb {
-        position: relative;
-        width: 14px;
-        height: 18px;
+        position: relative; width: 14px; height: 18px;
         border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
         background: currentColor;
-        box-shadow:
-            0 0 12px 3px currentColor,
-            0 0 26px 8px color-mix(in srgb, currentColor 50%, transparent);
+        box-shadow: 0 0 12px 3px currentColor, 0 0 26px 8px color-mix(in srgb, currentColor 50%, transparent);
         animation: bulbGlow 2s ease-in-out infinite;
-        transform-origin: top center;
-        margin-top: 20px;
+        transform-origin: top center; margin-top: 20px;
     }
     .bulb::before {
-        content: '';
-        position: absolute;
-        top: -18px; left: 50%;
-        width: 1px; height: 18px;
-        background: rgba(255,255,255,0.25);
+        content: ''; position: absolute; top: -18px; left: 50%;
+        width: 1px; height: 18px; background: rgba(255,255,255,0.25);
         transform: translateX(-50%);
     }
     .bulb::after {
-        content: '';
-        position: absolute;
-        top: 3px; left: 3px;
-        width: 5px; height: 6px;
-        background: rgba(255,255,255,0.7);
-        border-radius: 50%;
-        filter: blur(1px);
+        content: ''; position: absolute; top: 3px; left: 3px;
+        width: 5px; height: 6px; background: rgba(255,255,255,0.7);
+        border-radius: 50%; filter: blur(1px);
     }
     .bulb:nth-child(1)  { color: #ff4d4d; animation-delay: 0s; }
     .bulb:nth-child(2)  { color: #ffd166; animation-delay: 0.3s; }
@@ -127,35 +92,20 @@
         0%,100% { opacity: 0.55; transform: scale(0.92) rotate(-2deg); }
         50%     { opacity: 1;    transform: scale(1.08) rotate(2deg); }
     }
-
-    /* ---------- Ёлочные шары по краям ---------- */
     .ornament {
-        position: absolute;
-        width: 46px;
-        height: 54px;
-        border-radius: 50%;
+        position: absolute; width: 46px; height: 54px; border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, var(--c1, #ff6b6b), var(--c2, #9d1c1c) 75%);
-        box-shadow:
-            inset -4px -6px 12px rgba(0,0,0,0.35),
-            inset 3px 4px 10px rgba(255,255,255,0.55),
-            0 6px 20px rgba(0,0,0,0.35);
+        box-shadow: inset -4px -6px 12px rgba(0,0,0,0.35), inset 3px 4px 10px rgba(255,255,255,0.55), 0 6px 20px rgba(0,0,0,0.35);
         animation: sway 4.5s ease-in-out infinite;
         transform-origin: top center;
     }
     .ornament::before {
-        content: '';
-        position: absolute;
-        top: -3px; left: 50%;
-        width: 8px; height: 8px;
-        background: #d4af37;
-        border-radius: 2px;
-        transform: translateX(-50%);
-        box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        content: ''; position: absolute; top: -3px; left: 50%;
+        width: 8px; height: 8px; background: #d4af37; border-radius: 2px;
+        transform: translateX(-50%); box-shadow: 0 1px 3px rgba(0,0,0,0.4);
     }
     .ornament::after {
-        content: '';
-        position: absolute;
-        top: -60px; left: 50%;
+        content: ''; position: absolute; top: -60px; left: 50%;
         width: 1px; height: 60px;
         background: linear-gradient(180deg, transparent, rgba(255,255,255,0.35));
         transform: translateX(-50%);
@@ -169,13 +119,8 @@
     .orn-3 { top: 180px;  right: 30px; --c1:#4dd2ff; --c2:#1565a8; animation-delay: 1.2s; }
     .orn-4 { top: 340px;  right: 52px; --c1:#7bed9f; --c2:#1e756a; animation-delay: 0.4s; width: 40px; height: 48px; }
     .orn-5 { top: 430px;  left: 30px;  --c1:#ff6bcb; --c2:#8e2a6c; animation-delay: 1.6s; width: 36px; height: 44px; }
-
-    /* ---------- Плавающие звёздочки ---------- */
     .float-star {
-        position: absolute;
-        font-size: 20px;
-        color: var(--gold-light);
-        opacity: 0.75;
+        position: absolute; font-size: 20px; color: var(--gold-light); opacity: 0.75;
         text-shadow: 0 0 10px rgba(255,209,102,0.8);
         animation: floatStar 9s ease-in-out infinite;
     }
@@ -189,18 +134,9 @@
     .star-4 { top: 70%;  right: 9%;  font-size: 18px; animation-delay: 2.2s; }
     .star-5 { top: 45%;  right: 6%;  font-size: 13px; animation-delay: 4s; color: #ffb3d9; }
     .star-6 { top: 62%;  left: 14%;  font-size: 17px; animation-delay: 2.8s; }
-
-    /* ---------- Нижний пейзаж: сугробы + ёлочки ---------- */
-    .landscape {
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 140px;
-        pointer-events: none;
-    }
+    .landscape { position: absolute; bottom: 0; left: 0; right: 0; height: 140px; pointer-events: none; }
     .snow-drift {
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 100%;
+        position: absolute; bottom: 0; left: 0; right: 0; height: 100%;
         background:
             radial-gradient(ellipse 60% 100% at 15% 100%, #ffffff 0%, transparent 70%),
             radial-gradient(ellipse 50% 100% at 45% 100%, #f4faff 0%, transparent 70%),
@@ -209,62 +145,41 @@
         opacity: 0.85;
     }
     .tree {
-        position: absolute;
-        bottom: 42px;
-        width: 0; height: 0;
-        border-left: 16px solid transparent;
-        border-right: 16px solid transparent;
+        position: absolute; bottom: 42px; width: 0; height: 0;
+        border-left: 16px solid transparent; border-right: 16px solid transparent;
         border-bottom: 34px solid #0d4d34;
         filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
     }
     .tree::before {
-        content: '';
-        position: absolute;
-        top: 22px; left: -20px;
+        content: ''; position: absolute; top: 22px; left: -20px;
         width: 0; height: 0;
-        border-left: 20px solid transparent;
-        border-right: 20px solid transparent;
+        border-left: 20px solid transparent; border-right: 20px solid transparent;
         border-bottom: 38px solid #0d4d34;
     }
     .tree::after {
-        content: '';
-        position: absolute;
-        top: 10px; left: 50%;
-        width: 5px; height: 8px;
-        background: var(--gold-light);
-        border-radius: 50%;
-        transform: translateX(-50%);
-        box-shadow: 0 0 8px var(--gold-light);
+        content: ''; position: absolute; top: 10px; left: 50%;
+        width: 5px; height: 8px; background: var(--gold-light); border-radius: 50%;
+        transform: translateX(-50%); box-shadow: 0 0 8px var(--gold-light);
     }
     .tree-1 { left: 6%;  transform: scale(0.9); }
     .tree-2 { left: 20%; transform: scale(1.1); bottom: 38px; }
     .tree-3 { right: 10%; transform: scale(1); bottom: 40px; }
     .tree-4 { right: 24%; transform: scale(0.85); }
 
-    /* ============================================================
-       ОСНОВНАЯ КАРТОЧКА КОНТЕНТА (z-index: 2)
-       ============================================================ */
+    /* ===== Основная карточка ===== */
     .container {
-        position: relative;
-        z-index: 2;
-        background: var(--card-bg);
-        padding: 2.2rem 2rem;
-        border-radius: 24px;
+        position: relative; z-index: 2;
+        background: var(--card-bg); padding: 2.2rem 2rem; border-radius: 24px;
         box-shadow: 0 25px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.15);
-        width: 100%;
-        max-width: 520px;
-        text-align: center;
+        width: 100%; max-width: 560px; text-align: center;
         animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        border: 3px solid transparent;
-        background-clip: padding-box;
+        border: 3px solid transparent; background-clip: padding-box;
     }
     .container::before {
         content: ''; position: absolute; inset: -3px; border-radius: 26px;
         background: linear-gradient(135deg, var(--red), var(--gold), var(--green), var(--red));
-        background-size: 300% 300%;
-        z-index: -1;
-        animation: borderFlow 8s ease infinite;
-        opacity: 0.85;
+        background-size: 300% 300%; z-index: -1;
+        animation: borderFlow 8s ease infinite; opacity: 0.85;
     }
     @keyframes borderFlow {
         0%,100% { background-position: 0% 50%; }
@@ -274,12 +189,8 @@
         0%   { opacity: 0; transform: scale(0.9) translateY(30px); }
         100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    /* ===== Заголовок ===== */
     h1 {
-        margin: 0 0 0.4rem;
-        font-size: 2rem;
-        color: var(--red);
+        margin: 0 0 0.4rem; font-size: 2rem; color: var(--red);
         letter-spacing: 0.5px;
         display: flex; align-items: center; justify-content: center; gap: 10px;
     }
@@ -291,25 +202,18 @@
         0%,100% { transform: rotate(-8deg); }
         50%     { transform: rotate(8deg); }
     }
-    p.sub {
-        color: #ffffff; line-height: 1.5; margin: 0 0 1.4rem; font-size: 0.98rem;
-    }
+    p.sub { color: #ffffff; line-height: 1.5; margin: 0 0 1.4rem; font-size: 0.98rem; }
 
-    /* ===== Поля ввода ===== */
     .input-group { display: flex; gap: 10px; margin-bottom: 6px; }
     input[type="text"], input[type="url"] {
-        flex: 1; padding: 14px 16px;
-        border: 2px solid #e2e2e2; border-radius: 12px;
-        font-size: 16px; outline: none;
-        transition: all 0.25s ease;
+        flex: 1; padding: 14px 16px; border: 2px solid #e2e2e2; border-radius: 12px;
+        font-size: 16px; outline: none; transition: all 0.25s ease;
         background: #fafafa; width: 100%;
     }
     input[type="text"]:focus, input[type="url"]:focus {
         border-color: var(--green); background: #fff;
         box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.15);
     }
-
-    /* ===== Кнопки ===== */
     button {
         font-family: inherit; cursor: pointer; border: none;
         font-weight: 700; transition: all 0.22s ease;
@@ -318,28 +222,108 @@
         width: 52px; font-size: 26px; line-height: 1; color: #fff;
         background: linear-gradient(135deg, var(--green), var(--green-dark));
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(42,157,143,0.35);
-        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(42,157,143,0.35); flex-shrink: 0;
     }
-    .btn-add:hover  { transform: translateY(-2px) scale(1.05); box-shadow: 0 6px 18px rgba(42,157,143,0.5); }
+    .btn-add:hover { transform: translateY(-2px) scale(1.05); }
     .btn-add:active { transform: translateY(0) scale(0.97); }
 
-    .wishlist-toggle {
-        background: #fff3e0; color: #b5651d;
-        border: 2px dashed #f4a261;
-        padding: 10px 14px; border-radius: 12px;
-        font-size: 13.5px; width: 100%; margin-bottom: 8px;
+    /* Вспомогательные кнопки (вишлист + закрепить) */
+    .aux-buttons {
+        display: flex; gap: 8px; margin-bottom: 8px;
     }
+    .aux-buttons button {
+        flex: 1;
+        padding: 10px 12px; border-radius: 12px;
+        font-size: 13px;
+        border: 2px dashed;
+    }
+    .wishlist-toggle { background: #fff3e0; color: #b5651d; border-color: #f4a261; }
     .wishlist-toggle:hover { background: #ffe8cc; transform: translateY(-1px); }
     .wishlist-toggle.active { background: #f4a261; color: #fff; border-style: solid; }
 
-    .wishlist-field { margin-bottom: 10px; animation: slideDown 0.3s ease; }
+    .pin-toggle { background: var(--pin-bg); color: var(--green-dark); border-color: var(--green); }
+    .pin-toggle:hover { background: #dff1ed; transform: translateY(-1px); }
+    .pin-toggle.active { background: var(--green); color: #fff; border-style: solid; }
+
+    .wishlist-field, .pin-field { margin-bottom: 10px; animation: slideDown 0.3s ease; }
     @keyframes slideDown {
         from { opacity: 0; transform: translateY(-8px); max-height: 0; }
-        to   { opacity: 1; transform: translateY(0); max-height: 80px; }
+        to   { opacity: 1; transform: translateY(0); max-height: 200px; }
     }
     .wishlist-hint { font-size: 11.5px; color: #999; text-align: left; margin: 4px 4px 0; }
 
+    /* ==== Панель закрепления ==== */
+    .pin-panel {
+        background: var(--pin-bg);
+        border: 2px solid var(--pin-border);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 10px;
+    }
+    .pin-panel h4 {
+        margin: 0 0 10px; font-size: 13px; color: var(--green-dark);
+        text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .pin-row {
+        display: flex; align-items: center; gap: 8px;
+        flex-wrap: wrap;
+    }
+    .pin-row select {
+        flex: 1; min-width: 90px;
+        padding: 10px 8px;
+        border: 2px solid #cfe6e0; border-radius: 10px;
+        font-size: 13px; background: #fff; outline: none;
+        font-family: inherit;
+        transition: border-color 0.2s;
+    }
+    .pin-row select:focus { border-color: var(--green); }
+    .pin-arrow {
+        font-size: 18px; color: var(--green); font-weight: 700;
+        padding: 0 2px;
+    }
+    .btn-pin-add {
+        width: 100%; margin-top: 10px;
+        padding: 10px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+        color: #fff; font-size: 13.5px;
+        box-shadow: 0 3px 10px rgba(42,157,143,0.35);
+    }
+    .btn-pin-add:hover { transform: translateY(-1px); }
+    .btn-pin-add:disabled { background: #c9c9c9; cursor: not-allowed; box-shadow: none; }
+
+    /* ==== Список закреплений ==== */
+    .pins-list {
+        list-style: none; padding: 0; margin: 12px 0 6px;
+        text-align: left;
+    }
+    .pins-list li {
+        background: var(--pin-bg);
+        border-left: 4px solid var(--pin-border);
+        padding: 10px 14px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 13.5px;
+        color: #2b4a44;
+        animation: slideIn 0.35s ease;
+        gap: 10px;
+    }
+    .pins-list li .pin-text { font-weight: 600; }
+    .pins-list li .pin-text b { color: var(--green-dark); }
+    .pin-remove-btn {
+        background: #ffe3e3; color: var(--red); border-radius: 50%;
+        width: 24px; height: 24px; font-size: 14px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .pin-remove-btn:hover { background: var(--red); color: #fff; transform: rotate(90deg); }
+
+    .pins-section-title {
+        font-size: 13px; color: var(--green-dark); font-weight: 700;
+        text-align: left; margin: 14px 0 4px;
+    }
+
+    /* ==== Остальные элементы ==== */
     .btn-main {
         width: 100%; padding: 16px; font-size: 17px; color: #fff;
         border-radius: 14px;
@@ -369,7 +353,6 @@
     }
     .btn-ghost:hover { background: #e0e0e0; transform: translateY(-1px); }
 
-    /* ===== Список участников ===== */
     .participants-list {
         list-style: none; padding: 0; margin: 18px 0 6px;
         text-align: left; max-height: 230px; overflow-y: auto;
@@ -396,6 +379,11 @@
         padding: 2px 8px; border-radius: 8px; margin-top: 3px;
         display: inline-block; width: fit-content; font-weight: 600;
     }
+    .pin-badge {
+        font-size: 11px; color: var(--green-dark); background: var(--pin-bg);
+        padding: 2px 8px; border-radius: 8px; margin-top: 3px; margin-left: 4px;
+        display: inline-block; width: fit-content; font-weight: 600;
+    }
     .remove-btn {
         background: #ffe3e3; color: var(--red); border-radius: 50%;
         width: 26px; height: 26px; font-size: 16px; line-height: 1;
@@ -410,7 +398,6 @@
     }
     .error-msg.show { opacity: 1; }
 
-    /* ===== Секция ссылок ===== */
     .links-section { margin-top: 18px; text-align: left; }
     .links-section h3 { font-size: 16px; margin: 0 0 4px; color: var(--green-dark); }
     .links-hint { font-size: 12.5px; color: #888; margin: 0 0 14px; line-height: 1.4; }
@@ -441,19 +428,10 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(42,157,143,0.4); border-radius: 4px; }
 
-    /* ============================================================
-       КОНВЕРТ
-       ============================================================ */
-    .envelope-stage {
-        position: relative; width: 100%; max-width: 340px;
-        margin: 10px auto 0; perspective: 1000px;
-    }
-    .envelope-hint {
-        font-size: 13px; color: #ffffff; margin-top: 18px;
-        animation: hintPulse 2s ease-in-out infinite;
-    }
+    /* ===== Конверт ===== */
+    .envelope-stage { position: relative; width: 100%; max-width: 340px; margin: 10px auto 0; perspective: 1000px; }
+    .envelope-hint { font-size: 13px; color: #ffffff; margin-top: 18px; animation: hintPulse 2s ease-in-out infinite; }
     @keyframes hintPulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
-
     .envelope {
         position: relative; width: 100%; aspect-ratio: 1.5 / 1;
         cursor: pointer; transform-style: preserve-3d;
@@ -467,8 +445,7 @@
     }
     .env-back {
         position: absolute; inset: 0;
-        background: linear-gradient(135deg, #e8d5b0, #d4b98a);
-        border-radius: 12px;
+        background: linear-gradient(135deg, #e8d5b0, #d4b98a); border-radius: 12px;
         box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(0,0,0,0.08);
     }
     .letter-peek {
@@ -488,7 +465,6 @@
         border-radius: 3px 3px 0 0; pointer-events: none;
     }
     .envelope.opening .letter-peek { transform: translateY(-38%); }
-
     .env-flap {
         position: absolute;
         background: linear-gradient(135deg, #f0e0c0, #dcc69a);
@@ -518,9 +494,7 @@
         transform-origin: top center; z-index: 6;
         border-radius: 12px 12px 0 0;
     }
-    .envelope.opening .env-flap.top {
-        transform: rotateX(-180deg); z-index: 1;
-    }
+    .envelope.opening .env-flap.top { transform: rotateX(-180deg); z-index: 1; }
     .seal {
         position: absolute; top: 50%; left: 50%;
         transform: translate(-50%, -50%) scale(1);
@@ -546,9 +520,7 @@
         opacity: 0; animation: none;
     }
 
-    /* ============================================================
-       ПИСЬМО
-       ============================================================ */
+    /* ===== Письмо ===== */
     .letter-screen { animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .letter-paper {
         position: relative;
@@ -575,11 +547,9 @@
     .letter-paper::after  { bottom: 14px; right: 14px; border-left-color: transparent; border-top-color: transparent; }
     .letter-flake {
         position: absolute; top: 16px; right: 20px;
-        font-size: 22px; opacity: 0.35;
-        animation: spin 12s linear infinite; pointer-events: none;
+        font-size: 22px; opacity: 0.35; animation: spin 12s linear infinite; pointer-events: none;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .letter-greeting {
         font-family: Georgia, 'Times New Roman', serif;
         font-size: 1.3rem; font-weight: 700; color: var(--red-dark);
@@ -655,7 +625,6 @@
     }
     .btn-close-letter:hover { background: #e0e0e0; transform: translateY(-1px); }
 
-    /* ===== Конфетти ===== */
     .confetti {
         position: fixed; width: 10px; height: 10px; top: -20px;
         z-index: 999; pointer-events: none; border-radius: 2px;
@@ -666,9 +635,6 @@
         100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
-    /* ============================================================
-       АДАПТИВ: на мобильных декор по краям прячем, чтобы не мешал
-       ============================================================ */
     @media (max-width: 720px) {
         .ornament, .star-5, .star-6 { display: none; }
         .tree-2, .tree-4 { display: none; }
@@ -687,17 +653,15 @@
         .landscape { height: 90px; }
         .tree { bottom: 30px; }
         .star-1, .star-3 { font-size: 12px; }
+        .aux-buttons { flex-direction: column; }
     }
 </style>
 </head>
 <body>
 
-<!-- ===== СЛОЙ 0: снег ===== -->
 <div id="snow"></div>
 
-<!-- ===== СЛОЙ 1: новогодний декор по краям ===== -->
 <div id="decor" aria-hidden="true">
-    <!-- Гирлянда сверху -->
     <div class="garland">
         <div class="wire"></div>
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -705,23 +669,17 @@
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
         <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
-
-    <!-- Ёлочные шары по краям -->
     <div class="ornament orn-1"></div>
     <div class="ornament orn-2"></div>
     <div class="ornament orn-3"></div>
     <div class="ornament orn-4"></div>
     <div class="ornament orn-5"></div>
-
-    <!-- Плавающие звёздочки -->
     <div class="float-star star-1">✦</div>
     <div class="float-star star-2">★</div>
     <div class="float-star star-3">✧</div>
     <div class="float-star star-4">✦</div>
     <div class="float-star star-5">✧</div>
     <div class="float-star star-6">★</div>
-
-    <!-- Нижний пейзаж -->
     <div class="landscape">
         <div class="snow-drift"></div>
         <div class="tree tree-1"></div>
@@ -731,31 +689,64 @@
     </div>
 </div>
 
-<!-- ===== СЛОЙ 2: контент ===== -->
 <div class="container">
 
-    <!-- ЭКРАН 1: Организатор -->
+    <!-- ==================== ЭКРАН 1: Организатор ==================== -->
     <div id="screen-admin">
         <h1><span class="santa-emoji">🎅</span> Тайный Санта</h1>
-        <p class="sub">Добавьте участников — сайт создаст персональные ссылки-конверты для каждого.</p>
+        <p class="sub">Добавьте участников и распределите подарки — с возможностью закрепить получателей.</p>
 
+        <!-- Добавление участника -->
         <div class="input-group">
             <input type="text" id="nameInput" placeholder="Имя участника" autocomplete="off" maxlength="30">
             <button class="btn-add" onclick="addParticipant()" aria-label="Добавить">+</button>
         </div>
 
-        <button class="wishlist-toggle" id="wishlistToggle" onclick="toggleWishlistField()">
-            🎁 Добавить вишлист (необязательно)
-        </button>
+        <!-- Вспомогательные кнопки -->
+        <div class="aux-buttons">
+            <button class="wishlist-toggle" id="wishlistToggle" onclick="toggleWishlistField()">
+                🎁 Вишлист (необязательно)
+            </button>
+            <button class="pin-toggle" id="pinToggle" onclick="togglePinField()">
+                🎯 Закрепить получателя
+            </button>
+        </div>
 
+        <!-- Поле вишлиста -->
         <div class="wishlist-field hidden" id="wishlistField">
             <input type="url" id="wishlistInput" placeholder="https://... ссылка на вишлист" autocomplete="off">
             <div class="wishlist-hint">Ссылка будет добавлена в письмо этому участнику.</div>
         </div>
 
+        <!-- Панель закрепления -->
+        <div class="pin-field hidden" id="pinField">
+            <div class="pin-panel">
+                <h4>🎯 Закрепить: кто → кому обязательно</h4>
+                <div class="pin-row">
+                    <select id="pinGiver">
+                        <option value="">— кто дарит —</option>
+                    </select>
+                    <span class="pin-arrow">→</span>
+                    <select id="pinReceiver">
+                        <option value="">— кому —</option>
+                    </select>
+                </div>
+                <button class="btn-pin-add" id="btnPinAdd" onclick="addPin()" disabled>
+                    Закрепить это правило
+                </button>
+            </div>
+        </div>
+
         <div id="adminError" class="error-msg"></div>
 
+        <!-- Список участников -->
         <ul id="participantsList" class="participants-list"></ul>
+
+        <!-- Список закреплений -->
+        <div id="pinsSection" class="hidden">
+            <div class="pins-section-title">🎯 Закрепления (выполнятся гарантированно):</div>
+            <ul id="pinsList" class="pins-list"></ul>
+        </div>
 
         <button id="generateBtn" class="btn-main" onclick="generateLinks()" disabled>
             🎁 Распределить и создать конверты
@@ -770,7 +761,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 2: Конверт -->
+    <!-- ==================== ЭКРАН 2: Конверт ==================== -->
     <div id="screen-envelope" class="hidden">
         <h1><span class="santa-emoji">✉️</span> Тебе письмо!</h1>
         <p class="sub" id="envelopeGreeting">Привет! Кто-то из друзей подготовил для тебя послание...</p>
@@ -788,7 +779,7 @@
         <p class="envelope-hint">👆 Нажми на печать, чтобы открыть</p>
     </div>
 
-    <!-- ЭКРАН 3: Письмо -->
+    <!-- ==================== ЭКРАН 3: Письмо ==================== -->
     <div id="screen-letter" class="hidden letter-screen">
         <h1><span class="santa-emoji">📜</span> Твоё послание</h1>
         <div class="letter-paper">
@@ -814,15 +805,19 @@
             </p>
             <p class="letter-signature">— Твой Тайный Санта 🎅</p>
         </div>
+        <button class="btn-close-letter" onclick="window.close()">Закрыть письмо</button>
     </div>
 
 </div>
 
 <script>
     /* ==================== ДАННЫЕ ==================== */
+    // { name, wishlist }
     let participants = JSON.parse(localStorage.getItem('santa_participants_v2')) || [];
+    // { from, to }
+    let pins = JSON.parse(localStorage.getItem('santa_pins_v1')) || [];
 
-    /* ==================== СНЕГОПАД ==================== */
+    /* ==================== СНЕГ ==================== */
     (function makeSnow() {
         const snowContainer = document.getElementById('snow');
         const flakes = ['❄', '❅', '❆', '•', '❄'];
@@ -872,21 +867,31 @@
         } else {
             document.getElementById('screen-admin').classList.remove('hidden');
             renderParticipants();
+            renderPins();
         }
     }
 
     /* ==================== УЧАСТНИКИ ==================== */
     let wishlistFieldVisible = false;
+    let pinFieldVisible = false;
+
     function toggleWishlistField() {
         wishlistFieldVisible = !wishlistFieldVisible;
-        const field = document.getElementById('wishlistField');
-        const toggle = document.getElementById('wishlistToggle');
-        field.classList.toggle('hidden', !wishlistFieldVisible);
-        toggle.classList.toggle('active', wishlistFieldVisible);
-        toggle.textContent = wishlistFieldVisible
-            ? '🎁 Вишлист добавлен к следующему участнику'
-            : '🎁 Добавить вишлист (необязательно)';
-        if (wishlistFieldVisible) document.getElementById('wishlistInput').focus();
+        document.getElementById('wishlistField').classList.toggle('hidden', !wishlistFieldVisible);
+        document.getElementById('wishlistToggle').classList.toggle('active', wishlistFieldVisible);
+        if (wishlistFieldVisible) {
+            if (pinFieldVisible) togglePinField();
+            document.getElementById('wishlistInput').focus();
+        }
+    }
+    function togglePinField() {
+        pinFieldVisible = !pinFieldVisible;
+        document.getElementById('pinField').classList.toggle('hidden', !pinFieldVisible);
+        document.getElementById('pinToggle').classList.toggle('active', pinFieldVisible);
+        if (pinFieldVisible) {
+            if (wishlistFieldVisible) toggleWishlistField();
+            refreshPinSelects();
+        }
     }
 
     function addParticipant() {
@@ -914,19 +919,24 @@
         if (wishlistFieldVisible) {
             wishlistFieldVisible = false;
             document.getElementById('wishlistField').classList.add('hidden');
-            const toggle = document.getElementById('wishlistToggle');
-            toggle.classList.remove('active');
-            toggle.textContent = '🎁 Добавить вишлист (необязательно)';
+            document.getElementById('wishlistToggle').classList.remove('active');
         }
         input.focus();
         renderParticipants();
+        refreshPinSelects();
         showError('');
     }
 
     function removeParticipant(index) {
+        const removedName = participants[index].name;
         participants.splice(index, 1);
+        // Удаляем связанные закрепления
+        pins = pins.filter(p => p.from !== removedName && p.to !== removedName);
         saveParticipants();
+        savePins();
         renderParticipants();
+        renderPins();
+        refreshPinSelects();
     }
     function saveParticipants() {
         localStorage.setItem('santa_participants_v2', JSON.stringify(participants));
@@ -943,27 +953,168 @@
             nameEl.className = 'participant-name';
             nameEl.textContent = p.name;
             info.appendChild(nameEl);
+
             if (p.wishlist) {
                 const badge = document.createElement('span');
                 badge.className = 'wishlist-badge';
-                badge.textContent = '🎁 вишлист добавлен';
+                badge.textContent = '🎁 вишлист';
                 info.appendChild(badge);
             }
+            const relatedPins = pins.filter(pin => pin.from === p.name);
+            if (relatedPins.length) {
+                const badge = document.createElement('span');
+                badge.className = 'pin-badge';
+                badge.textContent = '🎯 ' + relatedPins.length + ' закреп.';
+                info.appendChild(badge);
+            }
+
             const btnRemove = document.createElement('button');
             btnRemove.className = 'remove-btn';
             btnRemove.textContent = '×';
             btnRemove.setAttribute('aria-label', 'Удалить ' + p.name);
             btnRemove.onclick = () => removeParticipant(index);
+
             li.appendChild(info);
             li.appendChild(btnRemove);
             list.appendChild(li);
         });
         btn.disabled = participants.length < 2;
     }
-    function showError(msg) {
-        const el = document.getElementById('adminError');
-        el.textContent = msg;
-        el.classList.toggle('show', !!msg);
+
+    /* ==================== ЗАКРЕПЛЕНИЯ ==================== */
+    function savePins() {
+        localStorage.setItem('santa_pins_v1', JSON.stringify(pins));
+    }
+    function refreshPinSelects() {
+        const giver = document.getElementById('pinGiver');
+        const receiver = document.getElementById('pinReceiver');
+        const prevGiver = giver.value;
+        const prevReceiver = receiver.value;
+
+        giver.innerHTML = '<option value="">— кто дарит —</option>';
+        receiver.innerHTML = '<option value="">— кому —</option>';
+        participants.forEach(p => {
+            giver.innerHTML += `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`;
+            receiver.innerHTML += `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`;
+        });
+        if ([...giver.options].some(o => o.value === prevGiver)) giver.value = prevGiver;
+        if ([...receiver.options].some(o => o.value === prevReceiver)) receiver.value = prevReceiver;
+        updatePinButton();
+    }
+    function updatePinButton() {
+        const g = document.getElementById('pinGiver').value;
+        const r = document.getElementById('pinReceiver').value;
+        const btn = document.getElementById('btnPinAdd');
+        btn.disabled = !g || !r;
+        btn.textContent = (g && r) ? `Закрепить: ${g} → ${r}` : 'Закрепить это правило';
+    }
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function addPin() {
+        const from = document.getElementById('pinGiver').value;
+        const to = document.getElementById('pinReceiver').value;
+        if (!from || !to) return;
+
+        // Проверки
+        if (from === to) { showError('Нельзя закрепить участника самому себе'); return; }
+        if (pins.some(p => p.from === from)) {
+            showError(`${from} уже имеет закрепление. Удалите старое, чтобы добавить новое.`);
+            return;
+        }
+        if (pins.some(p => p.to === to)) {
+            const other = pins.find(p => p.to === to).from;
+            showError(`${to} уже закреплён(а) за ${other}. Один получатель — одно закрепление.`);
+            return;
+        }
+
+        pins.push({ from, to });
+        savePins();
+        renderPins();
+        renderParticipants();
+        showError('');
+
+        // Сброс выбора
+        document.getElementById('pinGiver').value = '';
+        document.getElementById('pinReceiver').value = '';
+        updatePinButton();
+    }
+
+    function removePin(index) {
+        pins.splice(index, 1);
+        savePins();
+        renderPins();
+        renderParticipants();
+    }
+
+    function renderPins() {
+        const section = document.getElementById('pinsSection');
+        const list = document.getElementById('pinsList');
+        if (pins.length === 0) {
+            section.classList.add('hidden');
+            return;
+        }
+        section.classList.remove('hidden');
+        list.innerHTML = '';
+        pins.forEach((pin, index) => {
+            const li = document.createElement('li');
+            const text = document.createElement('span');
+            text.className = 'pin-text';
+            text.innerHTML = `<b>${escapeHtml(pin.from)}</b> → <b>${escapeHtml(pin.to)}</b>`;
+            const btn = document.createElement('button');
+            btn.className = 'pin-remove-btn';
+            btn.textContent = '×';
+            btn.setAttribute('aria-label', 'Удалить закрепление');
+            btn.onclick = () => removePin(index);
+            li.appendChild(text);
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+    }
+
+    /* ==================== ПРОВЕРКА СОВМЕСТИМОСТИ ЗАКРЕПЛЕНИЙ ==================== */
+    function validatePins() {
+        const n = participants.length;
+        if (n < 2) return 'Нужно хотя бы 2 участника.';
+
+        // Проверка: один даритель — одно закрепление
+        const fromSeen = new Set();
+        for (const p of pins) {
+            if (fromSeen.has(p.from)) {
+                return `Участник «${p.from}» имеет несколько закреплений. У одного дарителя может быть только одно закрепление.`;
+            }
+            fromSeen.add(p.from);
+        }
+        // Проверка: один получатель — одно закрепление
+        const toSeen = new Set();
+        for (const p of pins) {
+            if (toSeen.has(p.to)) {
+                return `Получатель «${p.to}» уже закреплён за другим участником. Один получатель — одно закрепление.`;
+            }
+            toSeen.add(p.to);
+        }
+        // Проверка: сами себе
+        for (const p of pins) {
+            if (p.from === p.to) {
+                return `Нельзя закрепить «${p.from}» самому себе.`;
+            }
+        }
+
+        // Проверка возможности построения перестановки с учётом закреплений
+        // Закрепления образуют цепочки. Нужно убедиться, что оставшихся можно достроить.
+        // Условие: если после применения закреплений остаётся ровно 1 незанятый даритель
+        // и ровно 1 незанятый получатель, и они совпадают — это "вырожденный" случай (нельзя).
+        const usedFrom = new Set(pins.map(p => p.from));
+        const usedTo = new Set(pins.map(p => p.to));
+        const freeGivers = participants.filter(p => !usedFrom.has(p.name)).map(p => p.name);
+        const freeReceivers = participants.filter(p => !usedTo.has(p.name)).map(p => p.name);
+
+        if (freeGivers.length === 1 && freeReceivers.length === 1 && freeGivers[0] === freeReceivers[0]) {
+            return `С такими закреплениями остаётся один участник «${freeGivers[0]}», которому пришлось бы дарить самому себе. Добавьте ещё одного участника или измените закрепления.`;
+        }
+
+        return null; // OK
     }
 
     /* ==================== ПЕРЕМЕШИВАНИЕ ==================== */
@@ -975,33 +1126,77 @@
         }
         return arr;
     }
-    function derange(arr) {
-        if (arr.length < 2) return null;
-        let result, attempts = 0;
-        do {
-            result = shuffle(arr);
-            attempts++;
-            if (attempts > 500) break;
-        } while (result.some((v, i) => v === arr[i]));
-        return result;
-    }
 
-    /* ==================== ГЕНЕРАЦИЯ ==================== */
+    /* ==================== ГЕНЕРАЦИЯ С УЧЁТОМ ЗАКРЕПЛЕНИЙ ==================== */
     function generateLinks() {
-        if (participants.length < 2) return;
-        const receivers = derange(participants);
-        if (!receivers) { showError('Не удалось распределить. Попробуйте ещё раз.'); return; }
+        const err = validatePins();
+        if (err) { showError(err); return; }
 
+        if (participants.length < 2) { showError('Нужно хотя бы 2 участника.'); return; }
+
+        // 1. Применяем закрепления
+        const assignment = {}; // giver -> receiver
+        const usedReceivers = new Set();
+
+        for (const pin of pins) {
+            assignment[pin.from] = pin.to;
+            usedReceivers.add(pin.to);
+        }
+
+        // 2. Свободные дарители и получатели
+        const freeGivers = participants.filter(p => !assignment[p.name]).map(p => p.name);
+        let freeReceivers = participants.filter(p => !usedReceivers.has(p.name)).map(p => p.name);
+
+        // 3. Пытаемся распределить свободных так, чтобы никто не дарил сам себе
+        // Делаем это с ограниченным числом попыток, чтобы не зациклиться
+        let success = false;
+        for (let attempt = 0; attempt < 200; attempt++) {
+            const shuffledReceivers = shuffle(freeReceivers);
+            let ok = true;
+            for (let i = 0; i < freeGivers.length; i++) {
+                if (freeGivers[i] === shuffledReceivers[i]) { ok = false; break; }
+            }
+            if (ok) {
+                freeGivers.forEach((g, i) => { assignment[g] = shuffledReceivers[i]; });
+                success = true;
+                break;
+            }
+        }
+
+        // Fallback: если не получилось — пытаемся через метод "циклического сдвига"
+        if (!success) {
+            // Сдвигаем, пока не найдём корректный вариант
+            for (let shift = 1; shift < freeReceivers.length; shift++) {
+                const shifted = [...freeReceivers.slice(shift), ...freeReceivers.slice(0, shift)];
+                let ok = true;
+                for (let i = 0; i < freeGivers.length; i++) {
+                    if (freeGivers[i] === shifted[i]) { ok = false; break; }
+                }
+                if (ok) {
+                    freeGivers.forEach((g, i) => { assignment[g] = shifted[i]; });
+                    success = true;
+                    break;
+                }
+            }
+        }
+
+        if (!success) {
+            showError('Не удалось построить распределение с этими закреплениями. Попробуйте изменить или удалить некоторые закрепления.');
+            return;
+        }
+
+        // 4. Генерируем ссылки
         const baseUrl = window.location.href.split('#')[0];
         const linksList = document.getElementById('linksList');
         linksList.innerHTML = '';
 
-        participants.forEach((giver, i) => {
-            const receiver = receivers[i];
+        participants.forEach(giver => {
+            const receiverName = assignment[giver.name];
+            const receiverObj = participants.find(p => p.name === receiverName);
             const encoded = encodeData({
                 giver: giver.name,
-                receiver: receiver.name,
-                wishlist: receiver.wishlist || null
+                receiver: receiverName,
+                wishlist: receiverObj ? receiverObj.wishlist : null
             });
             const link = `${baseUrl}#santa=${encoded}`;
 
@@ -1026,8 +1221,11 @@
         document.getElementById('generateBtn').classList.add('hidden');
         document.querySelector('.input-group').classList.add('hidden');
         document.getElementById('wishlistToggle').classList.add('hidden');
+        document.getElementById('pinToggle').classList.add('hidden');
         document.getElementById('wishlistField').classList.add('hidden');
+        document.getElementById('pinField').classList.add('hidden');
         document.getElementById('participantsList').classList.add('hidden');
+        document.getElementById('pinsSection').classList.add('hidden');
         document.getElementById('adminError').classList.add('hidden');
     }
 
@@ -1059,7 +1257,7 @@
         document.body.removeChild(ta);
     }
 
-    /* ==================== КОНВЕРТ ==================== */
+    /* ==================== КОНВЕРТ / ПИСЬМО ==================== */
     function showEnvelope() {
         document.getElementById('screen-admin').classList.add('hidden');
         document.getElementById('screen-envelope').classList.remove('hidden');
@@ -1072,8 +1270,6 @@
         env.classList.add('opening');
         setTimeout(showLetter, 1400);
     }
-
-    /* ==================== ПИСЬМО ==================== */
     function showLetter() {
         document.getElementById('screen-envelope').classList.add('hidden');
         document.getElementById('screen-letter').classList.remove('hidden');
@@ -1114,6 +1310,14 @@
     });
     document.getElementById('nameInput').addEventListener('input', () => showError(''));
     document.getElementById('wishlistInput').addEventListener('input', () => showError(''));
+    document.getElementById('pinGiver').addEventListener('change', updatePinButton);
+    document.getElementById('pinReceiver').addEventListener('change', updatePinButton);
+
+    function showError(msg) {
+        const el = document.getElementById('adminError');
+        el.textContent = msg;
+        el.classList.toggle('show', !!msg);
+    }
 
     checkMode();
 </script>
