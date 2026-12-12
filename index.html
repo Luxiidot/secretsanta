@@ -38,7 +38,9 @@
         position: relative;
     }
 
-    /* ===== Снегопад ===== */
+    /* ============================================================
+       СЛОЙ СНЕГА (z-index: 0)
+       ============================================================ */
     #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .snowflake {
         position: absolute; top: -10px; color: #fff; opacity: 0.85;
@@ -50,7 +52,198 @@
         100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
     }
 
-    /* ===== Основная карточка ===== */
+    /* ============================================================
+       ДЕКОРАТИВНЫЙ СЛОЙ (z-index: 1) — поверх снега, под контентом
+       ============================================================ */
+    #decor {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    /* ---------- Гирлянда сверху ---------- */
+    .garland {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 90px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding-top: 18px;
+    }
+    .garland .wire {
+        position: absolute;
+        top: 22px; left: -5%; right: -5%;
+        height: 40px;
+        border-bottom: 2px solid rgba(255,255,255,0.18);
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        pointer-events: none;
+    }
+    .bulb {
+        position: relative;
+        width: 14px;
+        height: 18px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        background: currentColor;
+        box-shadow:
+            0 0 12px 3px currentColor,
+            0 0 26px 8px color-mix(in srgb, currentColor 50%, transparent);
+        animation: bulbGlow 2s ease-in-out infinite;
+        transform-origin: top center;
+        margin-top: 20px;
+    }
+    .bulb::before {
+        content: '';
+        position: absolute;
+        top: -18px; left: 50%;
+        width: 1px; height: 18px;
+        background: rgba(255,255,255,0.25);
+        transform: translateX(-50%);
+    }
+    .bulb::after {
+        content: '';
+        position: absolute;
+        top: 3px; left: 3px;
+        width: 5px; height: 6px;
+        background: rgba(255,255,255,0.7);
+        border-radius: 50%;
+        filter: blur(1px);
+    }
+    .bulb:nth-child(1)  { color: #ff4d4d; animation-delay: 0s; }
+    .bulb:nth-child(2)  { color: #ffd166; animation-delay: 0.3s; }
+    .bulb:nth-child(3)  { color: #4dd2ff; animation-delay: 0.6s; }
+    .bulb:nth-child(4)  { color: #7bed9f; animation-delay: 0.9s; }
+    .bulb:nth-child(5)  { color: #ff6bcb; animation-delay: 1.2s; }
+    .bulb:nth-child(6)  { color: #ffa94d; animation-delay: 1.5s; }
+    .bulb:nth-child(7)  { color: #b197fc; animation-delay: 0.4s; }
+    .bulb:nth-child(8)  { color: #ff4d4d; animation-delay: 0.8s; }
+    .bulb:nth-child(9)  { color: #ffd166; animation-delay: 1.1s; }
+    .bulb:nth-child(10) { color: #4dd2ff; animation-delay: 1.4s; }
+    .bulb:nth-child(11) { color: #7bed9f; animation-delay: 0.2s; }
+    .bulb:nth-child(12) { color: #ff6bcb; animation-delay: 1.0s; }
+    @keyframes bulbGlow {
+        0%,100% { opacity: 0.55; transform: scale(0.92) rotate(-2deg); }
+        50%     { opacity: 1;    transform: scale(1.08) rotate(2deg); }
+    }
+
+    /* ---------- Ёлочные шары по краям ---------- */
+    .ornament {
+        position: absolute;
+        width: 46px;
+        height: 54px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, var(--c1, #ff6b6b), var(--c2, #9d1c1c) 75%);
+        box-shadow:
+            inset -4px -6px 12px rgba(0,0,0,0.35),
+            inset 3px 4px 10px rgba(255,255,255,0.55),
+            0 6px 20px rgba(0,0,0,0.35);
+        animation: sway 4.5s ease-in-out infinite;
+        transform-origin: top center;
+    }
+    .ornament::before {
+        content: '';
+        position: absolute;
+        top: -3px; left: 50%;
+        width: 8px; height: 8px;
+        background: #d4af37;
+        border-radius: 2px;
+        transform: translateX(-50%);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+    .ornament::after {
+        content: '';
+        position: absolute;
+        top: -60px; left: 50%;
+        width: 1px; height: 60px;
+        background: linear-gradient(180deg, transparent, rgba(255,255,255,0.35));
+        transform: translateX(-50%);
+    }
+    @keyframes sway {
+        0%,100% { transform: rotate(-6deg); }
+        50%     { transform: rotate(6deg); }
+    }
+    .orn-1 { top: 120px;  left: 24px;  --c1:#ff6b6b; --c2:#a4161a; animation-delay: 0s; }
+    .orn-2 { top: 260px;  left: 48px;  --c1:#ffd166; --c2:#b8860b; animation-delay: 0.7s; width: 38px; height: 46px; }
+    .orn-3 { top: 180px;  right: 30px; --c1:#4dd2ff; --c2:#1565a8; animation-delay: 1.2s; }
+    .orn-4 { top: 340px;  right: 52px; --c1:#7bed9f; --c2:#1e756a; animation-delay: 0.4s; width: 40px; height: 48px; }
+    .orn-5 { top: 430px;  left: 30px;  --c1:#ff6bcb; --c2:#8e2a6c; animation-delay: 1.6s; width: 36px; height: 44px; }
+
+    /* ---------- Плавающие звёздочки ---------- */
+    .float-star {
+        position: absolute;
+        font-size: 20px;
+        color: var(--gold-light);
+        opacity: 0.75;
+        text-shadow: 0 0 10px rgba(255,209,102,0.8);
+        animation: floatStar 9s ease-in-out infinite;
+    }
+    @keyframes floatStar {
+        0%,100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.4; }
+        50%     { transform: translateY(-22px) rotate(180deg) scale(1.15); opacity: 1; }
+    }
+    .star-1 { top: 18%;  left: 12%;  font-size: 16px; animation-delay: 0s; }
+    .star-2 { top: 32%;  right: 15%; font-size: 22px; animation-delay: 1.5s; color: #fff; }
+    .star-3 { top: 55%;  left: 8%;   font-size: 14px; animation-delay: 3s; }
+    .star-4 { top: 70%;  right: 9%;  font-size: 18px; animation-delay: 2.2s; }
+    .star-5 { top: 45%;  right: 6%;  font-size: 13px; animation-delay: 4s; color: #ffb3d9; }
+    .star-6 { top: 62%;  left: 14%;  font-size: 17px; animation-delay: 2.8s; }
+
+    /* ---------- Нижний пейзаж: сугробы + ёлочки ---------- */
+    .landscape {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 140px;
+        pointer-events: none;
+    }
+    .snow-drift {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 100%;
+        background:
+            radial-gradient(ellipse 60% 100% at 15% 100%, #ffffff 0%, transparent 70%),
+            radial-gradient(ellipse 50% 100% at 45% 100%, #f4faff 0%, transparent 70%),
+            radial-gradient(ellipse 70% 100% at 80% 100%, #ffffff 0%, transparent 70%),
+            linear-gradient(180deg, transparent 40%, rgba(255,255,255,0.9) 100%);
+        opacity: 0.85;
+    }
+    .tree {
+        position: absolute;
+        bottom: 42px;
+        width: 0; height: 0;
+        border-left: 16px solid transparent;
+        border-right: 16px solid transparent;
+        border-bottom: 34px solid #0d4d34;
+        filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+    }
+    .tree::before {
+        content: '';
+        position: absolute;
+        top: 22px; left: -20px;
+        width: 0; height: 0;
+        border-left: 20px solid transparent;
+        border-right: 20px solid transparent;
+        border-bottom: 38px solid #0d4d34;
+    }
+    .tree::after {
+        content: '';
+        position: absolute;
+        top: 10px; left: 50%;
+        width: 5px; height: 8px;
+        background: var(--gold-light);
+        border-radius: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 8px var(--gold-light);
+    }
+    .tree-1 { left: 6%;  transform: scale(0.9); }
+    .tree-2 { left: 20%; transform: scale(1.1); bottom: 38px; }
+    .tree-3 { right: 10%; transform: scale(1); bottom: 40px; }
+    .tree-4 { right: 24%; transform: scale(0.85); }
+
+    /* ============================================================
+       ОСНОВНАЯ КАРТОЧКА КОНТЕНТА (z-index: 2)
+       ============================================================ */
     .container {
         position: relative;
         z-index: 2;
@@ -99,7 +292,7 @@
         50%     { transform: rotate(8deg); }
     }
     p.sub {
-        color: #6b6b6b; line-height: 1.5; margin: 0 0 1.4rem; font-size: 0.98rem;
+        color: #ffffff; line-height: 1.5; margin: 0 0 1.4rem; font-size: 0.98rem;
     }
 
     /* ===== Поля ввода ===== */
@@ -252,27 +445,18 @@
        КОНВЕРТ
        ============================================================ */
     .envelope-stage {
-        position: relative;
-        width: 100%;
-        max-width: 340px;
-        margin: 10px auto 0;
-        perspective: 1000px;
+        position: relative; width: 100%; max-width: 340px;
+        margin: 10px auto 0; perspective: 1000px;
     }
     .envelope-hint {
-        font-size: 13px; color: #999; margin-top: 18px;
+        font-size: 13px; color: #ffffff; margin-top: 18px;
         animation: hintPulse 2s ease-in-out infinite;
     }
-    @keyframes hintPulse {
-        0%,100% { opacity: 0.5; }
-        50%     { opacity: 1; }
-    }
+    @keyframes hintPulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
 
     .envelope {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 1.5 / 1;
-        cursor: pointer;
-        transform-style: preserve-3d;
+        position: relative; width: 100%; aspect-ratio: 1.5 / 1;
+        cursor: pointer; transform-style: preserve-3d;
         animation: envelopeFloat 4s ease-in-out infinite;
         transition: transform 0.4s ease;
     }
@@ -281,47 +465,30 @@
         0%,100% { transform: translateY(0) rotate(-0.5deg); }
         50%     { transform: translateY(-8px) rotate(0.5deg); }
     }
-
     .env-back {
         position: absolute; inset: 0;
         background: linear-gradient(135deg, #e8d5b0, #d4b98a);
         border-radius: 12px;
         box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(0,0,0,0.08);
     }
-
-    /* Уголок письма внутри конверта — аккуратно вписан */
     .letter-peek {
-        position: absolute;
-        left: 9%;
-        right: 9%;
-        top: 18%;
-        height: 64%;
+        position: absolute; left: 9%; right: 9%; top: 18%; height: 64%;
         background: linear-gradient(180deg, #fffdf5, var(--paper));
-        border-radius: 6px 6px 0 0;
-        z-index: 2;
+        border-radius: 6px 6px 0 0; z-index: 2;
         box-shadow: 0 -2px 12px rgba(0,0,0,0.12);
         transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 30px;
-        color: var(--red);
-        border: 1px solid var(--paper-edge);
-        border-bottom: none;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 30px; color: var(--red);
+        border: 1px solid var(--paper-edge); border-bottom: none;
         overflow: hidden;
     }
     .letter-peek::before {
-        content: '';
-        position: absolute; inset: 6px;
+        content: ''; position: absolute; inset: 6px;
         border: 1px dashed rgba(180,140,80,0.35);
-        border-radius: 3px 3px 0 0;
-        pointer-events: none;
+        border-radius: 3px 3px 0 0; pointer-events: none;
     }
-    .envelope.opening .letter-peek {
-        transform: translateY(-38%);
-    }
+    .envelope.opening .letter-peek { transform: translateY(-38%); }
 
-    /* Складывающиеся стороны конверта */
     .env-flap {
         position: absolute;
         background: linear-gradient(135deg, #f0e0c0, #dcc69a);
@@ -331,51 +498,37 @@
     .env-flap.left {
         top: 0; bottom: 0; left: 0; width: 52%;
         clip-path: polygon(0 0, 100% 50%, 0 100%);
-        border-radius: 12px 0 0 12px;
-        z-index: 3;
+        border-radius: 12px 0 0 12px; z-index: 3;
     }
     .env-flap.right {
         top: 0; bottom: 0; right: 0; width: 52%;
         clip-path: polygon(100% 0, 100% 100%, 0 50%);
-        border-radius: 0 12px 12px 0;
-        z-index: 3;
+        border-radius: 0 12px 12px 0; z-index: 3;
     }
     .env-flap.bottom {
         bottom: 0; left: 0; right: 0; height: 62%;
         clip-path: polygon(0 100%, 50% 0, 100% 100%);
         background: linear-gradient(135deg, #e6d3ac, #d0b884);
-        border-radius: 0 0 12px 12px;
-        z-index: 4;
+        border-radius: 0 0 12px 12px; z-index: 4;
     }
-    /* Верхний клапан (откидывается) */
     .env-flap.top {
         top: 0; left: 0; right: 0; height: 62%;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
         background: linear-gradient(135deg, #f2e4c6, #ddc79b);
-        transform-origin: top center;
-        z-index: 6;
+        transform-origin: top center; z-index: 6;
         border-radius: 12px 12px 0 0;
     }
     .envelope.opening .env-flap.top {
-        transform: rotateX(-180deg);
-        z-index: 1;
+        transform: rotateX(-180deg); z-index: 1;
     }
-
-    /* Печать */
     .seal {
-        position: absolute;
-        top: 50%; left: 50%;
+        position: absolute; top: 50%; left: 50%;
         transform: translate(-50%, -50%) scale(1);
-        width: 72px; height: 72px;
-        border-radius: 50%;
+        width: 72px; height: 72px; border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #e63946, #a4161a 70%, #7d0a0e);
-        z-index: 10;
-        display: flex; align-items: center; justify-content: center;
+        z-index: 10; display: flex; align-items: center; justify-content: center;
         color: #ffd166; font-size: 28px;
-        box-shadow:
-            0 6px 20px rgba(0,0,0,0.5),
-            inset 0 2px 6px rgba(255,255,255,0.35),
-            inset 0 -3px 8px rgba(0,0,0,0.4);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.4);
         transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         animation: sealPulse 2.5s ease-in-out infinite;
         user-select: none;
@@ -386,34 +539,26 @@
     }
     .seal::before {
         content: ''; position: absolute; inset: 7px;
-        border: 2px dashed rgba(255, 209, 102, 0.5);
-        border-radius: 50%;
+        border: 2px dashed rgba(255, 209, 102, 0.5); border-radius: 50%;
     }
     .envelope.opening .seal {
         transform: translate(-50%, -50%) scale(0) rotate(180deg);
-        opacity: 0;
-        animation: none;
+        opacity: 0; animation: none;
     }
 
     /* ============================================================
-       ПИСЬМО — новая аккуратная вёрстка
+       ПИСЬМО
        ============================================================ */
     .letter-screen { animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-
     .letter-paper {
         position: relative;
         background:
             radial-gradient(ellipse at 20% 0%, rgba(255,245,220,0.9), transparent 60%),
             radial-gradient(ellipse at 80% 100%, rgba(245,230,200,0.9), transparent 60%),
             var(--paper);
-        border-radius: 16px;
-        padding: 38px 30px 34px;
-        margin: 12px 0 22px;
-        box-shadow:
-            0 18px 50px rgba(0,0,0,0.35),
-            inset 0 0 90px rgba(180,140,80,0.10);
-        border: 1px solid var(--paper-edge);
-        text-align: left;
+        border-radius: 16px; padding: 38px 30px 34px; margin: 12px 0 22px;
+        box-shadow: 0 18px 50px rgba(0,0,0,0.35), inset 0 0 90px rgba(180,140,80,0.10);
+        border: 1px solid var(--paper-edge); text-align: left;
         transform-origin: top center;
         animation: letterUnfold 0.9s cubic-bezier(0.34, 1.3, 0.64, 1);
         overflow: hidden;
@@ -422,179 +567,91 @@
         0%   { opacity: 0; transform: scaleY(0.3) translateY(-40px); }
         100% { opacity: 1; transform: scaleY(1) translateY(0); }
     }
-
-    /* Декоративные уголки */
-    .letter-paper::before,
-    .letter-paper::after {
-        content: '';
-        position: absolute;
-        width: 54px; height: 54px;
-        border: 2px solid rgba(180,140,80,0.28);
-        border-radius: 50%;
-        pointer-events: none;
+    .letter-paper::before, .letter-paper::after {
+        content: ''; position: absolute; width: 54px; height: 54px;
+         pointer-events: none;
     }
-    .letter-paper::before {
-        top: 14px; left: 14px;
-        border-right-color: transparent;
-        border-bottom-color: transparent;
-    }
-    .letter-paper::after {
-        bottom: 14px; right: 14px;
-        border-left-color: transparent;
-        border-top-color: transparent;
-    }
-
-    /* Декоративная снежинка сверху */
+    .letter-paper::before { top: 14px; left: 14px; border-right-color: transparent; border-bottom-color: transparent; }
+    .letter-paper::after  { bottom: 14px; right: 14px; border-left-color: transparent; border-top-color: transparent; }
     .letter-flake {
-        position: absolute;
-        top: 16px; right: 20px;
-        font-size: 22px;
-        opacity: 0.35;
-        animation: spin 12s linear infinite;
-        pointer-events: none;
+        position: absolute; top: 16px; right: 20px;
+        font-size: 22px; opacity: 0.35;
+        animation: spin 12s linear infinite; pointer-events: none;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Блоки письма */
     .letter-greeting {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--red-dark);
-        margin: 0 0 18px;
-        text-align: center;
-        line-height: 1.4;
+        font-size: 1.3rem; font-weight: 700; color: var(--red-dark);
+        margin: 0 0 18px; text-align: center; line-height: 1.4;
     }
-
     .letter-intro {
-        font-family: Georgia, serif;
-        color: var(--ink);
-        line-height: 1.75;
-        font-size: 1rem;
-        margin: 0 0 22px;
-        text-align: center;
-        padding: 0 6px;
+        font-family: Georgia, serif; color: var(--ink);
+        line-height: 1.75; font-size: 1rem;
+        margin: 0 0 22px; text-align: center; padding: 0 6px;
     }
-
-    /* Рамка с именем получателя */
     .receiver-frame {
-        position: relative;
-        margin: 0 0 24px;
-        padding: 20px 18px 22px;
+        position: relative; margin: 0 0 24px; padding: 20px 18px 22px;
         background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,248,230,0.8));
-        border: 2px solid var(--gold);
-        border-radius: 14px;
-        text-align: center;
+        border: 2px solid var(--gold); border-radius: 14px; text-align: center;
         box-shadow: 0 4px 16px rgba(244,162,97,0.18), inset 0 0 20px rgba(255,209,102,0.12);
     }
-    /* Уголки рамки */
-    .receiver-frame::before,
-    .receiver-frame::after {
-        content: '';
-        position: absolute;
-        width: 18px; height: 18px;
+    .receiver-frame::before, .receiver-frame::after {
+        content: ''; position: absolute; width: 18px; height: 18px;
         border: 2px solid var(--green);
     }
-    .receiver-frame::before {
-        top: -2px; left: -2px;
-        border-right: none; border-bottom: none;
-        border-radius: 14px 0 0 0;
-    }
-    .receiver-frame::after {
-        bottom: -2px; right: -2px;
-        border-left: none; border-top: none;
-        border-radius: 0 0 14px 0;
-    }
-
+    .receiver-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 14px 0 0 0; }
+    .receiver-frame::after  { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 14px 0; }
     .letter-receiver-label {
-        font-size: 0.72rem;
-        color: var(--ink-soft);
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        margin: 0 0 8px;
-        font-weight: 700;
+        font-size: 0.72rem; color: var(--ink-soft);
+        text-transform: uppercase; letter-spacing: 1.5px;
+        margin: 0 0 8px; font-weight: 700;
     }
     .letter-receiver {
-        font-family: Georgia, serif;
-        font-size: 2rem;
-        font-weight: 800;
-        margin: 0;
+        font-family: Georgia, serif; font-size: 2rem; font-weight: 800; margin: 0;
         background: linear-gradient(135deg, var(--green), var(--green-dark));
-        -webkit-background-clip: text;
-        background-clip: text;
+        -webkit-background-clip: text; background-clip: text;
         -webkit-text-fill-color: transparent;
-        word-break: break-word;
-        line-height: 1.2;
+        word-break: break-word; line-height: 1.2;
         animation: namePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
     }
     @keyframes namePop {
         0%   { opacity: 0; transform: scale(0.5); }
         100% { opacity: 1; transform: scale(1); }
     }
-
-    /* Вишлист */
     .wishlist-block {
         background: rgba(244, 162, 97, 0.1);
-        border: 2px dashed var(--gold);
-        border-radius: 12px;
-        padding: 16px 18px;
-        margin: 0 0 24px;
-        text-align: center;
+        border: 2px dashed var(--gold); border-radius: 12px;
+        padding: 16px 18px; margin: 0 0 24px; text-align: center;
         animation: slideDown 0.5s ease 0.7s both;
     }
     .wishlist-block .wl-title {
-        font-size: 0.78rem;
-        color: #b5651d;
-        font-weight: 700;
-        margin: 0 0 10px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+        font-size: 0.78rem; color: #b5651d; font-weight: 700;
+        margin: 0 0 10px; text-transform: uppercase; letter-spacing: 1px;
     }
     .wishlist-link {
-        display: inline-block;
-        color: #fff;
+        display: inline-block; color: #fff;
         background: linear-gradient(135deg, var(--gold), #e08a4a);
-        padding: 11px 22px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 0.95rem;
+        padding: 11px 22px; border-radius: 10px; text-decoration: none;
+        font-weight: 700; font-size: 0.95rem;
         box-shadow: 0 4px 14px rgba(244,162,97,0.45);
-        transition: all 0.22s;
-        max-width: 100%;
+        transition: all 0.22s; max-width: 100%;
     }
     .wishlist-link:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(244,162,97,0.6); }
-
-    /* Заключительный текст */
     .letter-closing {
-        font-family: Georgia, serif;
-        color: var(--ink);
-        line-height: 1.75;
-        font-size: 0.98rem;
-        margin: 0 0 18px;
-        text-align: center;
-        padding: 0 6px;
+        font-family: Georgia, serif; color: var(--ink);
+        line-height: 1.75; font-size: 0.98rem;
+        margin: 0 0 18px; text-align: center; padding: 0 6px;
     }
-
     .letter-signature {
-        text-align: right;
-        font-family: Georgia, serif;
-        color: var(--ink-soft);
-        font-style: italic;
-        font-size: 1rem;
-        margin: 0;
-        padding-top: 14px;
+        text-align: right; font-family: Georgia, serif;
+        color: var(--ink-soft); font-style: italic; font-size: 1rem;
+        margin: 0; padding-top: 14px;
         border-top: 1px dashed rgba(180,140,80,0.35);
     }
-
     .btn-close-letter {
-        width: 100%;
-        padding: 13px;
-        font-size: 15px;
-        color: #444;
-        background: #ececec;
-        border-radius: 12px;
-        margin-top: 4px;
+        width: 100%; padding: 13px; font-size: 15px;
+        color: #444; background: #ececec; border-radius: 12px; margin-top: 4px;
     }
     .btn-close-letter:hover { background: #e0e0e0; transform: translateY(-1px); }
 
@@ -609,6 +666,13 @@
         100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
+    /* ============================================================
+       АДАПТИВ: на мобильных декор по краям прячем, чтобы не мешал
+       ============================================================ */
+    @media (max-width: 720px) {
+        .ornament, .star-5, .star-6 { display: none; }
+        .tree-2, .tree-4 { display: none; }
+    }
     @media (max-width: 480px) {
         .container { padding: 1.6rem 1.2rem; border-radius: 20px; }
         h1 { font-size: 1.6rem; }
@@ -618,16 +682,59 @@
         .letter-greeting { font-size: 1.15rem; }
         .seal { width: 60px; height: 60px; font-size: 24px; }
         .letter-peek { font-size: 24px; }
+        .garland { height: 60px; padding-top: 10px; }
+        .bulb { width: 10px; height: 14px; }
+        .landscape { height: 90px; }
+        .tree { bottom: 30px; }
+        .star-1, .star-3 { font-size: 12px; }
     }
 </style>
 </head>
 <body>
 
+<!-- ===== СЛОЙ 0: снег ===== -->
 <div id="snow"></div>
 
+<!-- ===== СЛОЙ 1: новогодний декор по краям ===== -->
+<div id="decor" aria-hidden="true">
+    <!-- Гирлянда сверху -->
+    <div class="garland">
+        <div class="wire"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+    <!-- Ёлочные шары по краям -->
+    <div class="ornament orn-1"></div>
+    <div class="ornament orn-2"></div>
+    <div class="ornament orn-3"></div>
+    <div class="ornament orn-4"></div>
+    <div class="ornament orn-5"></div>
+
+    <!-- Плавающие звёздочки -->
+    <div class="float-star star-1">✦</div>
+    <div class="float-star star-2">★</div>
+    <div class="float-star star-3">✧</div>
+    <div class="float-star star-4">✦</div>
+    <div class="float-star star-5">✧</div>
+    <div class="float-star star-6">★</div>
+
+    <!-- Нижний пейзаж -->
+    <div class="landscape">
+        <div class="snow-drift"></div>
+        <div class="tree tree-1"></div>
+        <div class="tree tree-2"></div>
+        <div class="tree tree-3"></div>
+        <div class="tree tree-4"></div>
+    </div>
+</div>
+
+<!-- ===== СЛОЙ 2: контент ===== -->
 <div class="container">
 
-    <!-- ==================== ЭКРАН 1: Организатор ==================== -->
+    <!-- ЭКРАН 1: Организатор -->
     <div id="screen-admin">
         <h1><span class="santa-emoji">🎅</span> Тайный Санта</h1>
         <p class="sub">Добавьте участников — сайт создаст персональные ссылки-конверты для каждого.</p>
@@ -663,11 +770,10 @@
         </div>
     </div>
 
-    <!-- ==================== ЭКРАН 2: Конверт ==================== -->
+    <!-- ЭКРАН 2: Конверт -->
     <div id="screen-envelope" class="hidden">
         <h1><span class="santa-emoji">✉️</span> Тебе письмо!</h1>
         <p class="sub" id="envelopeGreeting">Привет! Кто-то из друзей подготовил для тебя послание...</p>
-
         <div class="envelope-stage">
             <div class="envelope" id="envelope" onclick="openEnvelope()">
                 <div class="env-back"></div>
@@ -682,41 +788,32 @@
         <p class="envelope-hint">👆 Нажми на печать, чтобы открыть</p>
     </div>
 
-    <!-- ==================== ЭКРАН 3: Письмо ==================== -->
+    <!-- ЭКРАН 3: Письмо -->
     <div id="screen-letter" class="hidden letter-screen">
         <h1><span class="santa-emoji">📜</span> Твоё послание</h1>
-
         <div class="letter-paper">
             <span class="letter-flake">❄</span>
-
             <p class="letter-greeting">🎄 Счастливого Нового года! 🎄</p>
-
             <p class="letter-intro">
                 В этот волшебный праздник тебе выпала честь стать
                 <b>Тайным Сантой</b> для...
             </p>
-
             <div class="receiver-frame">
                 <p class="letter-receiver-label">твой получатель подарка</p>
                 <div class="letter-receiver" id="resultName">...</div>
             </div>
-
             <div class="wishlist-block hidden" id="wishlistBlock">
                 <p class="wl-title">🎁 Вишлист получателя</p>
                 <a href="#" class="wishlist-link" id="wishlistLink" target="_blank" rel="noopener noreferrer">
                     Открыть список желаний →
                 </a>
             </div>
-
             <p class="letter-closing">
                 Подбери подарок от души и не забудь сохранить тайну 🤫<br>
                 Пусть праздник будет волшебным!
             </p>
-
             <p class="letter-signature">— Твой Тайный Санта 🎅</p>
         </div>
-
-        <button class="btn-close-letter" onclick="window.close()">Закрыть письмо</button>
     </div>
 
 </div>
@@ -743,7 +840,7 @@
         }
     })();
 
-    /* ==================== КОДИРОВАНИЕ UTF-8 → BASE64 (URL-safe) ==================== */
+    /* ==================== КОДИРОВАНИЕ ==================== */
     function encodeData(obj) {
         const json = JSON.stringify(obj);
         const bytes = new TextEncoder().encode(json);
@@ -760,15 +857,13 @@
         return JSON.parse(new TextDecoder().decode(bytes));
     }
 
-    /* ==================== РЕЖИМ РАБОТЫ ==================== */
+    /* ==================== РЕЖИМ ==================== */
     let currentLetterData = null;
-
     function checkMode() {
         const hash = window.location.hash;
         if (hash.startsWith('#santa=')) {
-            const encoded = hash.replace('#santa=', '');
             try {
-                currentLetterData = decodeData(encoded);
+                currentLetterData = decodeData(hash.replace('#santa=', ''));
                 showEnvelope();
             } catch (e) {
                 console.error(e);
@@ -782,7 +877,6 @@
 
     /* ==================== УЧАСТНИКИ ==================== */
     let wishlistFieldVisible = false;
-
     function toggleWishlistField() {
         wishlistFieldVisible = !wishlistFieldVisible;
         const field = document.getElementById('wishlistField');
@@ -804,14 +898,12 @@
         if (!name) return;
         if (name.length < 2) { showError('Имя слишком короткое'); return; }
         if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-            showError('Такое имя уже есть в списке!');
-            return;
+            showError('Такое имя уже есть в списке!'); return;
         }
-
         if (wishlist) {
             if (!/^https?:\/\//i.test(wishlist)) wishlist = 'https://' + wishlist;
             try { new URL(wishlist); }
-            catch (e) { showError('Ссылка на вишлист выглядит некорректно'); return; }
+            catch (e) { showError('Ссылка на вишлист некорректна'); return; }
         }
 
         participants.push({ name, wishlist: wishlist || null });
@@ -839,44 +931,35 @@
     function saveParticipants() {
         localStorage.setItem('santa_participants_v2', JSON.stringify(participants));
     }
-
     function renderParticipants() {
         const list = document.getElementById('participantsList');
         const btn = document.getElementById('generateBtn');
         list.innerHTML = '';
-
         participants.forEach((p, index) => {
             const li = document.createElement('li');
-
             const info = document.createElement('div');
             info.className = 'participant-info';
-
             const nameEl = document.createElement('span');
             nameEl.className = 'participant-name';
             nameEl.textContent = p.name;
             info.appendChild(nameEl);
-
             if (p.wishlist) {
                 const badge = document.createElement('span');
                 badge.className = 'wishlist-badge';
                 badge.textContent = '🎁 вишлист добавлен';
                 info.appendChild(badge);
             }
-
             const btnRemove = document.createElement('button');
             btnRemove.className = 'remove-btn';
             btnRemove.textContent = '×';
             btnRemove.setAttribute('aria-label', 'Удалить ' + p.name);
             btnRemove.onclick = () => removeParticipant(index);
-
             li.appendChild(info);
             li.appendChild(btnRemove);
             list.appendChild(li);
         });
-
         btn.disabled = participants.length < 2;
     }
-
     function showError(msg) {
         const el = document.getElementById('adminError');
         el.textContent = msg;
@@ -903,10 +986,9 @@
         return result;
     }
 
-    /* ==================== ГЕНЕРАЦИЯ ССЫЛОК ==================== */
+    /* ==================== ГЕНЕРАЦИЯ ==================== */
     function generateLinks() {
         if (participants.length < 2) return;
-
         const receivers = derange(participants);
         if (!receivers) { showError('Не удалось распределить. Попробуйте ещё раз.'); return; }
 
@@ -916,29 +998,24 @@
 
         participants.forEach((giver, i) => {
             const receiver = receivers[i];
-            const payload = {
+            const encoded = encodeData({
                 giver: giver.name,
                 receiver: receiver.name,
                 wishlist: receiver.wishlist || null
-            };
-            const encoded = encodeData(payload);
+            });
             const link = `${baseUrl}#santa=${encoded}`;
 
             const item = document.createElement('div');
             item.className = 'link-item';
-
             const strong = document.createElement('strong');
             strong.textContent = 'Для: ' + giver.name;
-
             const urlSpan = document.createElement('span');
             urlSpan.className = 'url';
             urlSpan.textContent = link;
-
             const copyBtn = document.createElement('button');
             copyBtn.className = 'copy-btn';
             copyBtn.textContent = '📋 Копировать';
             copyBtn.onclick = () => copyText(link, copyBtn);
-
             item.appendChild(strong);
             item.appendChild(urlSpan);
             item.appendChild(copyBtn);
@@ -982,28 +1059,25 @@
         document.body.removeChild(ta);
     }
 
-    /* ==================== ЭКРАН КОНВЕРТА ==================== */
+    /* ==================== КОНВЕРТ ==================== */
     function showEnvelope() {
         document.getElementById('screen-admin').classList.add('hidden');
         document.getElementById('screen-envelope').classList.remove('hidden');
         document.getElementById('envelopeGreeting').textContent =
             `Привет, ${currentLetterData.giver}! Кто-то из друзей подготовил для тебя послание...`;
     }
-
     function openEnvelope() {
         const env = document.getElementById('envelope');
         if (env.classList.contains('opening')) return;
         env.classList.add('opening');
-        setTimeout(() => showLetter(), 1400);
+        setTimeout(showLetter, 1400);
     }
 
-    /* ==================== ЭКРАН ПИСЬМА ==================== */
+    /* ==================== ПИСЬМО ==================== */
     function showLetter() {
         document.getElementById('screen-envelope').classList.add('hidden');
         document.getElementById('screen-letter').classList.remove('hidden');
-
         document.getElementById('resultName').textContent = currentLetterData.receiver;
-
         const wlBlock = document.getElementById('wishlistBlock');
         const wlLink = document.getElementById('wishlistLink');
         if (currentLetterData.wishlist) {
@@ -1012,10 +1086,8 @@
         } else {
             wlBlock.classList.add('hidden');
         }
-
         launchConfetti();
     }
-
     function launchConfetti() {
         const colors = ['#d62828', '#f4a261', '#ffd166', '#2a9d8f', '#ffffff', '#e76f51'];
         for (let i = 0; i < 90; i++) {
@@ -1043,7 +1115,6 @@
     document.getElementById('nameInput').addEventListener('input', () => showError(''));
     document.getElementById('wishlistInput').addEventListener('input', () => showError(''));
 
-    /* ==================== СТАРТ ==================== */
     checkMode();
 </script>
 </body>
