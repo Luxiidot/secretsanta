@@ -12,12 +12,14 @@
         --green-dark: #1e756a;
         --gold: #f4a261;
         --gold-light: #ffd166;
-        --snow: #ffffff;
         --bg-start: #0b3d2e;
         --bg-mid: #14532d;
         --bg-end: #1a1a2e;
-        --text: #2b2b2b;
         --card-bg: rgba(255, 255, 255, 0.97);
+        --paper: #fdf6e3;
+        --paper-edge: #e8dcc0;
+        --ink: #4a3b28;
+        --ink-soft: #8a7355;
     }
 
     * { box-sizing: border-box; }
@@ -37,19 +39,9 @@
     }
 
     /* ===== Снегопад ===== */
-    #snow {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        overflow: hidden;
-    }
+    #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .snowflake {
-        position: absolute;
-        top: -10px;
-        color: #fff;
-        opacity: 0.85;
-        font-size: 1em;
+        position: absolute; top: -10px; color: #fff; opacity: 0.85;
         animation: fall linear infinite;
         text-shadow: 0 0 6px rgba(255,255,255,0.8);
     }
@@ -65,10 +57,7 @@
         background: var(--card-bg);
         padding: 2.2rem 2rem;
         border-radius: 24px;
-        box-shadow:
-            0 25px 60px rgba(0,0,0,0.45),
-            0 0 0 1px rgba(255,255,255,0.15),
-            inset 0 0 40px rgba(255, 209, 102, 0.06);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.15);
         width: 100%;
         max-width: 520px;
         text-align: center;
@@ -77,10 +66,7 @@
         background-clip: padding-box;
     }
     .container::before {
-        content: '';
-        position: absolute;
-        inset: -3px;
-        border-radius: 26px;
+        content: ''; position: absolute; inset: -3px; border-radius: 26px;
         background: linear-gradient(135deg, var(--red), var(--gold), var(--green), var(--red));
         background-size: 300% 300%;
         z-index: -1;
@@ -102,208 +88,134 @@
         font-size: 2rem;
         color: var(--red);
         letter-spacing: 0.5px;
-        text-shadow: 0 2px 0 rgba(0,0,0,0.06);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     h1 .santa-emoji {
-        display: inline-block;
-        animation: wiggle 2.2s ease-in-out infinite;
+        display: inline-block; animation: wiggle 2.2s ease-in-out infinite;
         transform-origin: 50% 80%;
     }
     @keyframes wiggle {
         0%,100% { transform: rotate(-8deg); }
         50%     { transform: rotate(8deg); }
     }
-
     p.sub {
-        color: #6b6b6b;
-        line-height: 1.5;
-        margin: 0 0 1.4rem;
-        font-size: 0.98rem;
+        color: #6b6b6b; line-height: 1.5; margin: 0 0 1.4rem; font-size: 0.98rem;
     }
 
-    /* ===== Поле ввода ===== */
-    .input-group {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 6px;
-    }
-    input[type="text"] {
-        flex: 1;
-        padding: 14px 16px;
-        border: 2px solid #e2e2e2;
-        border-radius: 12px;
-        font-size: 16px;
-        outline: none;
+    /* ===== Поля ввода ===== */
+    .input-group { display: flex; gap: 10px; margin-bottom: 6px; }
+    input[type="text"], input[type="url"] {
+        flex: 1; padding: 14px 16px;
+        border: 2px solid #e2e2e2; border-radius: 12px;
+        font-size: 16px; outline: none;
         transition: all 0.25s ease;
-        background: #fafafa;
+        background: #fafafa; width: 100%;
     }
-    input[type="text"]:focus {
-        border-color: var(--green);
-        background: #fff;
+    input[type="text"]:focus, input[type="url"]:focus {
+        border-color: var(--green); background: #fff;
         box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.15);
     }
 
     /* ===== Кнопки ===== */
     button {
-        font-family: inherit;
-        cursor: pointer;
-        border: none;
-        font-weight: 700;
-        transition: all 0.22s ease;
+        font-family: inherit; cursor: pointer; border: none;
+        font-weight: 700; transition: all 0.22s ease;
     }
     .btn-add {
-        width: 52px;
-        font-size: 26px;
-        line-height: 1;
-        color: #fff;
+        width: 52px; font-size: 26px; line-height: 1; color: #fff;
         background: linear-gradient(135deg, var(--green), var(--green-dark));
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(42,157,143,0.35);
+        flex-shrink: 0;
     }
     .btn-add:hover  { transform: translateY(-2px) scale(1.05); box-shadow: 0 6px 18px rgba(42,157,143,0.5); }
     .btn-add:active { transform: translateY(0) scale(0.97); }
 
+    .wishlist-toggle {
+        background: #fff3e0; color: #b5651d;
+        border: 2px dashed #f4a261;
+        padding: 10px 14px; border-radius: 12px;
+        font-size: 13.5px; width: 100%; margin-bottom: 8px;
+    }
+    .wishlist-toggle:hover { background: #ffe8cc; transform: translateY(-1px); }
+    .wishlist-toggle.active { background: #f4a261; color: #fff; border-style: solid; }
+
+    .wishlist-field { margin-bottom: 10px; animation: slideDown 0.3s ease; }
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-8px); max-height: 0; }
+        to   { opacity: 1; transform: translateY(0); max-height: 80px; }
+    }
+    .wishlist-hint { font-size: 11.5px; color: #999; text-align: left; margin: 4px 4px 0; }
+
     .btn-main {
-        width: 100%;
-        padding: 16px;
-        font-size: 17px;
-        color: #fff;
+        width: 100%; padding: 16px; font-size: 17px; color: #fff;
         border-radius: 14px;
         background: linear-gradient(135deg, var(--red), var(--red-dark));
         box-shadow: 0 6px 20px rgba(214,40,40,0.4);
-        margin-top: 14px;
-        letter-spacing: 0.3px;
-        position: relative;
-        overflow: hidden;
+        margin-top: 14px; letter-spacing: 0.3px;
+        position: relative; overflow: hidden;
     }
     .btn-main::after {
-        content: '';
-        position: absolute;
-        top: 0; left: -80%;
+        content: ''; position: absolute; top: 0; left: -80%;
         width: 60%; height: 100%;
         background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
         transform: skewX(-20deg);
         animation: shine 3.5s infinite;
     }
-    @keyframes shine {
-        0%   { left: -80%; }
-        50%  { left: 130%; }
-        100% { left: 130%; }
-    }
-    .btn-main:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 26px rgba(214,40,40,0.55);
-    }
+    @keyframes shine { 0% { left: -80%; } 50% { left: 130%; } 100% { left: 130%; } }
+    .btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(214,40,40,0.55); }
     .btn-main:active:not(:disabled) { transform: translateY(0); }
     .btn-main:disabled {
-        background: #c9c9c9;
-        box-shadow: none;
-        cursor: not-allowed;
-        opacity: 0.7;
+        background: #c9c9c9; box-shadow: none; cursor: not-allowed; opacity: 0.7;
     }
     .btn-main:disabled::after { display: none; }
 
     .btn-ghost {
-        width: 100%;
-        padding: 13px;
-        font-size: 15px;
-        color: #444;
-        background: #ececec;
-        border-radius: 12px;
-        margin-top: 12px;
+        width: 100%; padding: 13px; font-size: 15px;
+        color: #444; background: #ececec; border-radius: 12px; margin-top: 12px;
     }
     .btn-ghost:hover { background: #e0e0e0; transform: translateY(-1px); }
 
     /* ===== Список участников ===== */
     .participants-list {
-        list-style: none;
-        padding: 0;
-        margin: 18px 0 6px;
-        text-align: left;
-        max-height: 230px;
-        overflow-y: auto;
+        list-style: none; padding: 0; margin: 18px 0 6px;
+        text-align: left; max-height: 230px; overflow-y: auto;
     }
     .participants-list li {
-        background: #fbfbfb;
-        padding: 12px 16px;
-        margin-bottom: 9px;
+        background: #fbfbfb; padding: 12px 16px; margin-bottom: 9px;
         border-radius: 12px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        display: flex; justify-content: space-between; align-items: center;
         border-left: 5px solid var(--green);
-        font-weight: 600;
-        color: #333;
+        font-weight: 600; color: #333;
         animation: slideIn 0.35s ease;
         box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        gap: 10px;
     }
     .participants-list li:nth-child(even) { border-left-color: var(--gold); }
     @keyframes slideIn {
         from { opacity: 0; transform: translateX(-15px); }
         to   { opacity: 1; transform: translateX(0); }
     }
+    .participant-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .participant-name { font-weight: 700; }
+    .wishlist-badge {
+        font-size: 11px; color: #b5651d; background: #fff3e0;
+        padding: 2px 8px; border-radius: 8px; margin-top: 3px;
+        display: inline-block; width: fit-content; font-weight: 600;
+    }
     .remove-btn {
-        background: #ffe3e3;
-        color: var(--red);
-        border-radius: 50%;
-        width: 26px;
-        height: 26px;
-        font-size: 16px;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        background: #ffe3e3; color: var(--red); border-radius: 50%;
+        width: 26px; height: 26px; font-size: 16px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
-        transition: all 0.2s;
     }
     .remove-btn:hover { background: var(--red); color: #fff; transform: rotate(90deg) scale(1.1); }
 
-    /* ===== Сообщение об ошибке ===== */
     .error-msg {
-        color: var(--red);
-        font-size: 13px;
-        min-height: 18px;
-        margin-bottom: 6px;
-        opacity: 0;
-        transition: opacity 0.3s;
+        color: var(--red); font-size: 13px; min-height: 18px; margin-bottom: 6px;
+        opacity: 0; transition: opacity 0.3s;
     }
     .error-msg.show { opacity: 1; }
-
-    /* ===== Результат ===== */
-    .result-card {
-        background: linear-gradient(135deg, #fffdf5 0%, #fff5f5 100%);
-        border: 3px dashed var(--gold);
-        padding: 32px 20px;
-        border-radius: 20px;
-        margin: 22px 0;
-        position: relative;
-        overflow: hidden;
-        animation: glowPulse 2.6s ease-in-out infinite;
-    }
-    @keyframes glowPulse {
-        0%,100% { box-shadow: 0 0 0 0 rgba(244,162,97,0.4); }
-        50%     { box-shadow: 0 0 30px 6px rgba(244,162,97,0.35); }
-    }
-    .result-card p { margin: 0; color: #777; font-size: 1.05rem; }
-    .result-name {
-        font-size: 2.4rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, var(--green), var(--green-dark));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin: 18px 0;
-        word-break: break-word;
-        animation: namePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes namePop {
-        0%   { opacity: 0; transform: scale(0.5); }
-        100% { opacity: 1; transform: scale(1); }
-    }
 
     /* ===== Секция ссылок ===== */
     .links-section { margin-top: 18px; text-align: left; }
@@ -311,62 +223,385 @@
     .links-hint { font-size: 12.5px; color: #888; margin: 0 0 14px; line-height: 1.4; }
     #linksList { max-height: 300px; overflow-y: auto; padding-right: 4px; }
     .link-item {
-        background: #fafafa;
-        border: 1px solid #eee;
-        padding: 12px 14px;
-        border-radius: 12px;
-        margin-bottom: 10px;
-        font-size: 12px;
-        word-break: break-all;
-        animation: slideIn 0.4s ease;
+        background: #fafafa; border: 1px solid #eee; padding: 12px 14px;
+        border-radius: 12px; margin-bottom: 10px; font-size: 12px;
+        word-break: break-all; animation: slideIn 0.4s ease;
     }
-    .link-item strong {
-        display: block;
-        margin-bottom: 6px;
-        font-size: 14px;
-        color: var(--red);
-    }
+    .link-item strong { display: block; margin-bottom: 6px; font-size: 14px; color: var(--red); }
     .link-item .url {
-        color: #666;
-        background: #fff;
-        padding: 6px 8px;
-        border-radius: 6px;
-        border: 1px solid #eee;
-        display: block;
-        margin-bottom: 8px;
-        font-family: monospace;
-        font-size: 11px;
+        color: #666; background: #fff; padding: 6px 8px; border-radius: 6px;
+        border: 1px solid #eee; display: block; margin-bottom: 8px;
+        font-family: monospace; font-size: 11px;
     }
     .copy-btn {
         background: linear-gradient(135deg, var(--gold), #e08a4a);
-        color: #fff;
-        padding: 7px 14px;
-        border-radius: 8px;
-        font-size: 12.5px;
-        font-weight: 700;
+        color: #fff; padding: 7px 14px; border-radius: 8px;
+        font-size: 12.5px; font-weight: 700;
         box-shadow: 0 3px 10px rgba(244,162,97,0.4);
     }
     .copy-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(244,162,97,0.55); }
-    .copy-btn:active { transform: translateY(0); }
 
     hr.divider { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
-
     .hidden { display: none !important; }
 
-    /* Скроллбар */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(42,157,143,0.4); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(42,157,143,0.7); }
+
+    /* ============================================================
+       КОНВЕРТ
+       ============================================================ */
+    .envelope-stage {
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+        margin: 10px auto 0;
+        perspective: 1000px;
+    }
+    .envelope-hint {
+        font-size: 13px; color: #999; margin-top: 18px;
+        animation: hintPulse 2s ease-in-out infinite;
+    }
+    @keyframes hintPulse {
+        0%,100% { opacity: 0.5; }
+        50%     { opacity: 1; }
+    }
+
+    .envelope {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.5 / 1;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        animation: envelopeFloat 4s ease-in-out infinite;
+        transition: transform 0.4s ease;
+    }
+    .envelope:hover { transform: scale(1.02); }
+    @keyframes envelopeFloat {
+        0%,100% { transform: translateY(0) rotate(-0.5deg); }
+        50%     { transform: translateY(-8px) rotate(0.5deg); }
+    }
+
+    .env-back {
+        position: absolute; inset: 0;
+        background: linear-gradient(135deg, #e8d5b0, #d4b98a);
+        border-radius: 12px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(0,0,0,0.08);
+    }
+
+    /* Уголок письма внутри конверта — аккуратно вписан */
+    .letter-peek {
+        position: absolute;
+        left: 9%;
+        right: 9%;
+        top: 18%;
+        height: 64%;
+        background: linear-gradient(180deg, #fffdf5, var(--paper));
+        border-radius: 6px 6px 0 0;
+        z-index: 2;
+        box-shadow: 0 -2px 12px rgba(0,0,0,0.12);
+        transition: transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: var(--red);
+        border: 1px solid var(--paper-edge);
+        border-bottom: none;
+        overflow: hidden;
+    }
+    .letter-peek::before {
+        content: '';
+        position: absolute; inset: 6px;
+        border: 1px dashed rgba(180,140,80,0.35);
+        border-radius: 3px 3px 0 0;
+        pointer-events: none;
+    }
+    .envelope.opening .letter-peek {
+        transform: translateY(-38%);
+    }
+
+    /* Складывающиеся стороны конверта */
+    .env-flap {
+        position: absolute;
+        background: linear-gradient(135deg, #f0e0c0, #dcc69a);
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.4s;
+        backface-visibility: hidden;
+    }
+    .env-flap.left {
+        top: 0; bottom: 0; left: 0; width: 52%;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        border-radius: 12px 0 0 12px;
+        z-index: 3;
+    }
+    .env-flap.right {
+        top: 0; bottom: 0; right: 0; width: 52%;
+        clip-path: polygon(100% 0, 100% 100%, 0 50%);
+        border-radius: 0 12px 12px 0;
+        z-index: 3;
+    }
+    .env-flap.bottom {
+        bottom: 0; left: 0; right: 0; height: 62%;
+        clip-path: polygon(0 100%, 50% 0, 100% 100%);
+        background: linear-gradient(135deg, #e6d3ac, #d0b884);
+        border-radius: 0 0 12px 12px;
+        z-index: 4;
+    }
+    /* Верхний клапан (откидывается) */
+    .env-flap.top {
+        top: 0; left: 0; right: 0; height: 62%;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        background: linear-gradient(135deg, #f2e4c6, #ddc79b);
+        transform-origin: top center;
+        z-index: 6;
+        border-radius: 12px 12px 0 0;
+    }
+    .envelope.opening .env-flap.top {
+        transform: rotateX(-180deg);
+        z-index: 1;
+    }
+
+    /* Печать */
+    .seal {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        width: 72px; height: 72px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #e63946, #a4161a 70%, #7d0a0e);
+        z-index: 10;
+        display: flex; align-items: center; justify-content: center;
+        color: #ffd166; font-size: 28px;
+        box-shadow:
+            0 6px 20px rgba(0,0,0,0.5),
+            inset 0 2px 6px rgba(255,255,255,0.35),
+            inset 0 -3px 8px rgba(0,0,0,0.4);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: sealPulse 2.5s ease-in-out infinite;
+        user-select: none;
+    }
+    @keyframes sealPulse {
+        0%,100% { box-shadow: 0 6px 20px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.4), 0 0 0 0 rgba(230,57,70,0.6); }
+        50%     { box-shadow: 0 6px 20px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.4), 0 0 0 14px rgba(230,57,70,0); }
+    }
+    .seal::before {
+        content: ''; position: absolute; inset: 7px;
+        border: 2px dashed rgba(255, 209, 102, 0.5);
+        border-radius: 50%;
+    }
+    .envelope.opening .seal {
+        transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        opacity: 0;
+        animation: none;
+    }
+
+    /* ============================================================
+       ПИСЬМО — новая аккуратная вёрстка
+       ============================================================ */
+    .letter-screen { animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .letter-paper {
+        position: relative;
+        background:
+            radial-gradient(ellipse at 20% 0%, rgba(255,245,220,0.9), transparent 60%),
+            radial-gradient(ellipse at 80% 100%, rgba(245,230,200,0.9), transparent 60%),
+            var(--paper);
+        border-radius: 16px;
+        padding: 38px 30px 34px;
+        margin: 12px 0 22px;
+        box-shadow:
+            0 18px 50px rgba(0,0,0,0.35),
+            inset 0 0 90px rgba(180,140,80,0.10);
+        border: 1px solid var(--paper-edge);
+        text-align: left;
+        transform-origin: top center;
+        animation: letterUnfold 0.9s cubic-bezier(0.34, 1.3, 0.64, 1);
+        overflow: hidden;
+    }
+    @keyframes letterUnfold {
+        0%   { opacity: 0; transform: scaleY(0.3) translateY(-40px); }
+        100% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    /* Декоративные уголки */
+    .letter-paper::before,
+    .letter-paper::after {
+        content: '';
+        position: absolute;
+        width: 54px; height: 54px;
+        border: 2px solid rgba(180,140,80,0.28);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .letter-paper::before {
+        top: 14px; left: 14px;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+    }
+    .letter-paper::after {
+        bottom: 14px; right: 14px;
+        border-left-color: transparent;
+        border-top-color: transparent;
+    }
+
+    /* Декоративная снежинка сверху */
+    .letter-flake {
+        position: absolute;
+        top: 16px; right: 20px;
+        font-size: 22px;
+        opacity: 0.35;
+        animation: spin 12s linear infinite;
+        pointer-events: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Блоки письма */
+    .letter-greeting {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--red-dark);
+        margin: 0 0 18px;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .letter-intro {
+        font-family: Georgia, serif;
+        color: var(--ink);
+        line-height: 1.75;
+        font-size: 1rem;
+        margin: 0 0 22px;
+        text-align: center;
+        padding: 0 6px;
+    }
+
+    /* Рамка с именем получателя */
+    .receiver-frame {
+        position: relative;
+        margin: 0 0 24px;
+        padding: 20px 18px 22px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,248,230,0.8));
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(244,162,97,0.18), inset 0 0 20px rgba(255,209,102,0.12);
+    }
+    /* Уголки рамки */
+    .receiver-frame::before,
+    .receiver-frame::after {
+        content: '';
+        position: absolute;
+        width: 18px; height: 18px;
+        border: 2px solid var(--green);
+    }
+    .receiver-frame::before {
+        top: -2px; left: -2px;
+        border-right: none; border-bottom: none;
+        border-radius: 14px 0 0 0;
+    }
+    .receiver-frame::after {
+        bottom: -2px; right: -2px;
+        border-left: none; border-top: none;
+        border-radius: 0 0 14px 0;
+    }
+
+    .letter-receiver-label {
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin: 0 0 8px;
+        font-weight: 700;
+    }
+    .letter-receiver {
+        font-family: Georgia, serif;
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        word-break: break-word;
+        line-height: 1.2;
+        animation: namePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both;
+    }
+    @keyframes namePop {
+        0%   { opacity: 0; transform: scale(0.5); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Вишлист */
+    .wishlist-block {
+        background: rgba(244, 162, 97, 0.1);
+        border: 2px dashed var(--gold);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 0 0 24px;
+        text-align: center;
+        animation: slideDown 0.5s ease 0.7s both;
+    }
+    .wishlist-block .wl-title {
+        font-size: 0.78rem;
+        color: #b5651d;
+        font-weight: 700;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .wishlist-link {
+        display: inline-block;
+        color: #fff;
+        background: linear-gradient(135deg, var(--gold), #e08a4a);
+        padding: 11px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 14px rgba(244,162,97,0.45);
+        transition: all 0.22s;
+        max-width: 100%;
+    }
+    .wishlist-link:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(244,162,97,0.6); }
+
+    /* Заключительный текст */
+    .letter-closing {
+        font-family: Georgia, serif;
+        color: var(--ink);
+        line-height: 1.75;
+        font-size: 0.98rem;
+        margin: 0 0 18px;
+        text-align: center;
+        padding: 0 6px;
+    }
+
+    .letter-signature {
+        text-align: right;
+        font-family: Georgia, serif;
+        color: var(--ink-soft);
+        font-style: italic;
+        font-size: 1rem;
+        margin: 0;
+        padding-top: 14px;
+        border-top: 1px dashed rgba(180,140,80,0.35);
+    }
+
+    .btn-close-letter {
+        width: 100%;
+        padding: 13px;
+        font-size: 15px;
+        color: #444;
+        background: #ececec;
+        border-radius: 12px;
+        margin-top: 4px;
+    }
+    .btn-close-letter:hover { background: #e0e0e0; transform: translateY(-1px); }
 
     /* ===== Конфетти ===== */
     .confetti {
-        position: fixed;
-        width: 10px; height: 10px;
-        top: -20px;
-        z-index: 999;
-        pointer-events: none;
-        border-radius: 2px;
+        position: fixed; width: 10px; height: 10px; top: -20px;
+        z-index: 999; pointer-events: none; border-radius: 2px;
         animation: confettiFall linear forwards;
     }
     @keyframes confettiFall {
@@ -377,7 +612,12 @@
     @media (max-width: 480px) {
         .container { padding: 1.6rem 1.2rem; border-radius: 20px; }
         h1 { font-size: 1.6rem; }
-        .result-name { font-size: 1.9rem; }
+        .envelope-stage { max-width: 280px; }
+        .letter-paper { padding: 30px 20px 28px; }
+        .letter-receiver { font-size: 1.6rem; }
+        .letter-greeting { font-size: 1.15rem; }
+        .seal { width: 60px; height: 60px; font-size: 24px; }
+        .letter-peek { font-size: 24px; }
     }
 </style>
 </head>
@@ -387,21 +627,31 @@
 
 <div class="container">
 
-    <!-- ЭКРАН 1: Организатор -->
+    <!-- ==================== ЭКРАН 1: Организатор ==================== -->
     <div id="screen-admin">
         <h1><span class="santa-emoji">🎅</span> Тайный Санта</h1>
-        <p class="sub">Добавьте участников — сайт создаст персональные ссылки для каждого.</p>
+        <p class="sub">Добавьте участников — сайт создаст персональные ссылки-конверты для каждого.</p>
 
         <div class="input-group">
             <input type="text" id="nameInput" placeholder="Имя участника" autocomplete="off" maxlength="30">
             <button class="btn-add" onclick="addParticipant()" aria-label="Добавить">+</button>
         </div>
+
+        <button class="wishlist-toggle" id="wishlistToggle" onclick="toggleWishlistField()">
+            🎁 Добавить вишлист (необязательно)
+        </button>
+
+        <div class="wishlist-field hidden" id="wishlistField">
+            <input type="url" id="wishlistInput" placeholder="https://... ссылка на вишлист" autocomplete="off">
+            <div class="wishlist-hint">Ссылка будет добавлена в письмо этому участнику.</div>
+        </div>
+
         <div id="adminError" class="error-msg"></div>
 
         <ul id="participantsList" class="participants-list"></ul>
 
         <button id="generateBtn" class="btn-main" onclick="generateLinks()" disabled>
-            🎁 Распределить и создать ссылки
+            🎁 Распределить и создать конверты
         </button>
 
         <div id="linksOutput" class="links-section hidden">
@@ -413,35 +663,78 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 2: Результат для участника -->
-    <div id="screen-result" class="hidden">
-        <h1><span class="santa-emoji">🎁</span> Твой подарок для...</h1>
-        <div class="result-card">
-            <p>Ты — Тайный Санта для:</p>
-            <div id="resultName" class="result-name">...</div>
-            <p>Тссс! Никому не говори 🤫</p>
+    <!-- ==================== ЭКРАН 2: Конверт ==================== -->
+    <div id="screen-envelope" class="hidden">
+        <h1><span class="santa-emoji">✉️</span> Тебе письмо!</h1>
+        <p class="sub" id="envelopeGreeting">Привет! Кто-то из друзей подготовил для тебя послание...</p>
+
+        <div class="envelope-stage">
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="env-back"></div>
+                <div class="letter-peek">🎅</div>
+                <div class="env-flap left"></div>
+                <div class="env-flap right"></div>
+                <div class="env-flap bottom"></div>
+                <div class="env-flap top"></div>
+                <div class="seal">🎄</div>
+            </div>
         </div>
-        <button class="btn-ghost" onclick="window.close()">Закрыть</button>
+        <p class="envelope-hint">👆 Нажми на печать, чтобы открыть</p>
+    </div>
+
+    <!-- ==================== ЭКРАН 3: Письмо ==================== -->
+    <div id="screen-letter" class="hidden letter-screen">
+        <h1><span class="santa-emoji">📜</span> Твоё послание</h1>
+
+        <div class="letter-paper">
+            <span class="letter-flake">❄</span>
+
+            <p class="letter-greeting">🎄 Счастливого Нового года! 🎄</p>
+
+            <p class="letter-intro">
+                В этот волшебный праздник тебе выпала честь стать
+                <b>Тайным Сантой</b> для...
+            </p>
+
+            <div class="receiver-frame">
+                <p class="letter-receiver-label">твой получатель подарка</p>
+                <div class="letter-receiver" id="resultName">...</div>
+            </div>
+
+            <div class="wishlist-block hidden" id="wishlistBlock">
+                <p class="wl-title">🎁 Вишлист получателя</p>
+                <a href="#" class="wishlist-link" id="wishlistLink" target="_blank" rel="noopener noreferrer">
+                    Открыть список желаний →
+                </a>
+            </div>
+
+            <p class="letter-closing">
+                Подбери подарок от души и не забудь сохранить тайну 🤫<br>
+                Пусть праздник будет волшебным!
+            </p>
+
+            <p class="letter-signature">— Твой Тайный Санта 🎅</p>
+        </div>
+
+        <button class="btn-close-letter" onclick="window.close()">Закрыть письмо</button>
     </div>
 
 </div>
 
 <script>
     /* ==================== ДАННЫЕ ==================== */
-    let participants = JSON.parse(localStorage.getItem('santa_participants')) || [];
+    let participants = JSON.parse(localStorage.getItem('santa_participants_v2')) || [];
 
     /* ==================== СНЕГОПАД ==================== */
     (function makeSnow() {
         const snowContainer = document.getElementById('snow');
         const flakes = ['❄', '❅', '❆', '•', '❄'];
-        const count = 45;
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < 45; i++) {
             const flake = document.createElement('div');
             flake.className = 'snowflake';
             flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
             flake.style.left = Math.random() * 100 + 'vw';
-            const size = 8 + Math.random() * 16;
-            flake.style.fontSize = size + 'px';
+            flake.style.fontSize = (8 + Math.random() * 16) + 'px';
             flake.style.opacity = 0.3 + Math.random() * 0.6;
             const dur = 6 + Math.random() * 10;
             flake.style.animationDuration = dur + 's';
@@ -450,37 +743,33 @@
         }
     })();
 
-    /* ==================== КОДИРОВАНИЕ UTF-8 В BASE64 ==================== */
-    // Правильное кодирование кириллицы (и любых Unicode) в Base64 URL-safe
+    /* ==================== КОДИРОВАНИЕ UTF-8 → BASE64 (URL-safe) ==================== */
     function encodeData(obj) {
         const json = JSON.stringify(obj);
-        const bytes = new TextEncoder().encode(json);           // UTF-8 байты
+        const bytes = new TextEncoder().encode(json);
         let binary = '';
         bytes.forEach(b => binary += String.fromCharCode(b));
-        const base64 = btoa(binary);
-        // делаем URL-safe
-        return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
-
     function decodeData(str) {
-        // обратно URL-safe → base64
         let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
         while (base64.length % 4) base64 += '=';
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        const json = new TextDecoder().decode(bytes);           // обратно UTF-8
-        return JSON.parse(json);
+        return JSON.parse(new TextDecoder().decode(bytes));
     }
 
     /* ==================== РЕЖИМ РАБОТЫ ==================== */
+    let currentLetterData = null;
+
     function checkMode() {
         const hash = window.location.hash;
         if (hash.startsWith('#santa=')) {
             const encoded = hash.replace('#santa=', '');
             try {
-                const data = decodeData(encoded);
-                showResult(data.giver, data.receiver);
+                currentLetterData = decodeData(encoded);
+                showEnvelope();
             } catch (e) {
                 console.error(e);
                 alert('Ссылка повреждена или недействительна.');
@@ -492,20 +781,51 @@
     }
 
     /* ==================== УЧАСТНИКИ ==================== */
+    let wishlistFieldVisible = false;
+
+    function toggleWishlistField() {
+        wishlistFieldVisible = !wishlistFieldVisible;
+        const field = document.getElementById('wishlistField');
+        const toggle = document.getElementById('wishlistToggle');
+        field.classList.toggle('hidden', !wishlistFieldVisible);
+        toggle.classList.toggle('active', wishlistFieldVisible);
+        toggle.textContent = wishlistFieldVisible
+            ? '🎁 Вишлист добавлен к следующему участнику'
+            : '🎁 Добавить вишлист (необязательно)';
+        if (wishlistFieldVisible) document.getElementById('wishlistInput').focus();
+    }
+
     function addParticipant() {
         const input = document.getElementById('nameInput');
+        const wishlistInput = document.getElementById('wishlistInput');
         const name = input.value.trim().replace(/\s+/g, ' ');
+        let wishlist = wishlistInput.value.trim();
 
         if (!name) return;
         if (name.length < 2) { showError('Имя слишком короткое'); return; }
-        if (participants.some(p => p.toLowerCase() === name.toLowerCase())) {
+        if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
             showError('Такое имя уже есть в списке!');
             return;
         }
 
-        participants.push(name);
+        if (wishlist) {
+            if (!/^https?:\/\//i.test(wishlist)) wishlist = 'https://' + wishlist;
+            try { new URL(wishlist); }
+            catch (e) { showError('Ссылка на вишлист выглядит некорректно'); return; }
+        }
+
+        participants.push({ name, wishlist: wishlist || null });
         saveParticipants();
+
         input.value = '';
+        wishlistInput.value = '';
+        if (wishlistFieldVisible) {
+            wishlistFieldVisible = false;
+            document.getElementById('wishlistField').classList.add('hidden');
+            const toggle = document.getElementById('wishlistToggle');
+            toggle.classList.remove('active');
+            toggle.textContent = '🎁 Добавить вишлист (необязательно)';
+        }
         input.focus();
         renderParticipants();
         showError('');
@@ -516,26 +836,40 @@
         saveParticipants();
         renderParticipants();
     }
-
     function saveParticipants() {
-        localStorage.setItem('santa_participants', JSON.stringify(participants));
+        localStorage.setItem('santa_participants_v2', JSON.stringify(participants));
     }
 
     function renderParticipants() {
         const list = document.getElementById('participantsList');
         const btn = document.getElementById('generateBtn');
-
         list.innerHTML = '';
-        participants.forEach((name, index) => {
+
+        participants.forEach((p, index) => {
             const li = document.createElement('li');
-            const span = document.createElement('span');
-            span.textContent = name;                      // textContent — безопасно
+
+            const info = document.createElement('div');
+            info.className = 'participant-info';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'participant-name';
+            nameEl.textContent = p.name;
+            info.appendChild(nameEl);
+
+            if (p.wishlist) {
+                const badge = document.createElement('span');
+                badge.className = 'wishlist-badge';
+                badge.textContent = '🎁 вишлист добавлен';
+                info.appendChild(badge);
+            }
+
             const btnRemove = document.createElement('button');
             btnRemove.className = 'remove-btn';
             btnRemove.textContent = '×';
-            btnRemove.setAttribute('aria-label', 'Удалить ' + name);
+            btnRemove.setAttribute('aria-label', 'Удалить ' + p.name);
             btnRemove.onclick = () => removeParticipant(index);
-            li.appendChild(span);
+
+            li.appendChild(info);
             li.appendChild(btnRemove);
             list.appendChild(li);
         });
@@ -558,12 +892,9 @@
         }
         return arr;
     }
-
-    // Дерранжирование: никто не дарит сам себе
     function derange(arr) {
         if (arr.length < 2) return null;
-        let result;
-        let attempts = 0;
+        let result, attempts = 0;
         do {
             result = shuffle(arr);
             attempts++;
@@ -585,14 +916,19 @@
 
         participants.forEach((giver, i) => {
             const receiver = receivers[i];
-            const encoded = encodeData({ giver, receiver });
+            const payload = {
+                giver: giver.name,
+                receiver: receiver.name,
+                wishlist: receiver.wishlist || null
+            };
+            const encoded = encodeData(payload);
             const link = `${baseUrl}#santa=${encoded}`;
 
             const item = document.createElement('div');
             item.className = 'link-item';
 
             const strong = document.createElement('strong');
-            strong.textContent = 'Для: ' + giver;
+            strong.textContent = 'Для: ' + giver.name;
 
             const urlSpan = document.createElement('span');
             urlSpan.className = 'url';
@@ -612,6 +948,8 @@
         document.getElementById('linksOutput').classList.remove('hidden');
         document.getElementById('generateBtn').classList.add('hidden');
         document.querySelector('.input-group').classList.add('hidden');
+        document.getElementById('wishlistToggle').classList.add('hidden');
+        document.getElementById('wishlistField').classList.add('hidden');
         document.getElementById('participantsList').classList.add('hidden');
         document.getElementById('adminError').classList.add('hidden');
     }
@@ -640,15 +978,41 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { alert('Не удалось скопировать, скопируйте вручную'); }
+        try { document.execCommand('copy'); done(); } catch (e) { alert('Не удалось скопировать'); }
         document.body.removeChild(ta);
     }
 
-    /* ==================== РЕЗУЛЬТАТ + КОНФЕТТИ ==================== */
-    function showResult(giver, receiver) {
+    /* ==================== ЭКРАН КОНВЕРТА ==================== */
+    function showEnvelope() {
         document.getElementById('screen-admin').classList.add('hidden');
-        document.getElementById('screen-result').classList.remove('hidden');
-        document.getElementById('resultName').textContent = receiver;
+        document.getElementById('screen-envelope').classList.remove('hidden');
+        document.getElementById('envelopeGreeting').textContent =
+            `Привет, ${currentLetterData.giver}! Кто-то из друзей подготовил для тебя послание...`;
+    }
+
+    function openEnvelope() {
+        const env = document.getElementById('envelope');
+        if (env.classList.contains('opening')) return;
+        env.classList.add('opening');
+        setTimeout(() => showLetter(), 1400);
+    }
+
+    /* ==================== ЭКРАН ПИСЬМА ==================== */
+    function showLetter() {
+        document.getElementById('screen-envelope').classList.add('hidden');
+        document.getElementById('screen-letter').classList.remove('hidden');
+
+        document.getElementById('resultName').textContent = currentLetterData.receiver;
+
+        const wlBlock = document.getElementById('wishlistBlock');
+        const wlLink = document.getElementById('wishlistLink');
+        if (currentLetterData.wishlist) {
+            wlLink.href = currentLetterData.wishlist;
+            wlBlock.classList.remove('hidden');
+        } else {
+            wlBlock.classList.add('hidden');
+        }
+
         launchConfetti();
     }
 
@@ -673,8 +1037,11 @@
     document.getElementById('nameInput').addEventListener('keypress', e => {
         if (e.key === 'Enter') addParticipant();
     });
-    // При вводе убираем ошибку
+    document.getElementById('wishlistInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') addParticipant();
+    });
     document.getElementById('nameInput').addEventListener('input', () => showError(''));
+    document.getElementById('wishlistInput').addEventListener('input', () => showError(''));
 
     /* ==================== СТАРТ ==================== */
     checkMode();
